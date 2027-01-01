@@ -53,8 +53,9 @@ jobs:
       - name: Collect coverage
         if: matrix.build_type == 'Debug'
         run: |
-          lcov --capture --directory build/tests/CMakeFiles --no-external --base-directory "$PWD" -o coverage.info
-          lcov --list coverage.info
+          lcov --capture --directory build/tests/CMakeFiles --base-directory "$PWD" \
+            --include "$PWD/include/*" -o coverage.info
+          lcov --summary coverage.info
 
       - uses: codecov/codecov-action@v7.2.0
         if: matrix.build_type == 'Debug'
