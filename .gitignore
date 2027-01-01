@@ -6,3 +6,4 @@ doc
 .clangd
 .vscode
 *.code-workspace
+/CMakeUserPresets.json

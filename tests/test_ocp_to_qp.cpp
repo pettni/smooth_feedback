@@ -102,6 +102,10 @@ TEST(OcpToQp, Basic)
   var.tail(Uvar.size()) = Uvar.reshaped();
 
   // check constraint satisfaction
-  ASSERT_GE((qp.A * var - qp.l).minCoeff(), -1e-8);
-  ASSERT_GE((qp.u - qp.A * var).minCoeff(), -1e-8);
+  const Eigen::VectorXd values = qp.A * var;
+  ASSERT_GT(values.size(), 0);
+  for (Eigen::Index i = 0; i < values.size(); ++i) {
+    ASSERT_GE(values[i] - qp.l[i], -1e-8) << "Lower bound at row " << i;
+    ASSERT_GE(qp.u[i] - values[i], -1e-8) << "Upper bound at row " << i;
+  }
 }

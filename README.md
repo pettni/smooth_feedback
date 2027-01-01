@@ -1,7 +1,8 @@
 # smooth_feedback: Control and estimation on Lie groups
 
-[![CI Build and Test][ci-shield]][ci-link]
-[![Code coverage][cov-shield]][cov-link]
+[![Docs][doc-shield]][doc-link]
+[![CI][ci-shield]][ci-link]
+[![Coverage][cov-shield]][cov-link]
 [![License][license-shield]][license-link]
 
 <img src="media/se2_example.gif" width="100%">
@@ -16,6 +17,14 @@ Analytic objectives require [smooth with joint value and Jacobian evaluation](ht
 Replace `jacobian(args...)` with `value_and_jacobian(args...)` returning
 `std::make_tuple(value, J)`. Keep `operator()` for value-only calls and `hessian()` for second derivatives.
 See [the double integrator](examples/ocp_doubleintegrator.hpp) for a complete example.
+
+## CMake presets
+
+With CMake 3.25 or newer, Ninja and the test dependencies installed, run
+`cmake --preset default`, then `cmake --build --preset debug` and
+`ctest --preset debug`. Use `release` for an optimized build.
+`cmake --workflow --preset ci` runs both configurations. CI requires autodiff 1.x and enables
+coverage and sanitizers in Debug.
 
 ## Control on Lie groups
 
@@ -239,16 +248,16 @@ auto sol = smooth::feedback::solve_qp(qp, prm);
 ```
 
 <!-- MARKDOWN LINKS AND IMAGES -->
-[doc-link]: https://pettni.github.io/smooth_feedback
-[ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/smooth_feedback/build_and_test.yml?style=flat-square
-[ci-link]: https://github.com/pettni/smooth_feedback/actions/workflows/build_and_test.yml
-
-[cov-shield]: https://img.shields.io/codecov/c/gh/pettni/smooth_feedback/master?style=flat-square
-[cov-link]: https://codecov.io/gh/pettni/smooth_feedback
-
-[license-shield]: https://img.shields.io/github/license/pettni/smooth_feedback.svg?style=flat-square
-[license-link]: https://github.com/pettni/smooth_feedback/blob/master/LICENSE
 
 [autodiff-link]: https://github.com/autodiff/autodiff/
 [smooth-link]: https://github.com/pettni/smooth/
 [ad-link]: https://en.wikipedia.org/wiki/Automatic_differentiation
+
+[doc-shield]: https://img.shields.io/badge/docs-API-blue?style=flat-square
+[doc-link]: https://pettni.github.io/smooth_feedback/
+[ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/smooth_feedback/build_and_test.yml?branch=master&label=CI&style=flat-square
+[ci-link]: https://github.com/pettni/smooth_feedback/actions/workflows/build_and_test.yml
+[cov-shield]: https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fpettni%2Fsmooth_feedback%2Fcoverage%2Fcoverage.json&style=flat-square
+[cov-link]: https://github.com/pettni/smooth_feedback/actions/workflows/build_and_test.yml?query=branch%3Amaster
+[license-shield]: https://img.shields.io/github/license/pettni/smooth_feedback?style=flat-square
+[license-link]: https://github.com/pettni/smooth_feedback/blob/master/LICENSE

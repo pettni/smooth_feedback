@@ -23,9 +23,19 @@ target_compile_options(
             -Wimplicit-fallthrough
             -Werror
 )
-target_link_libraries(
-  TestConfig INTERFACE feedback GTest::Main -fsanitize=undefined,address
-)
+target_link_libraries(TestConfig INTERFACE feedback GTest::Main)
+
+option(ENABLE_TEST_COVERAGE "Enable coverage for Debug tests" OFF)
+option(ENABLE_TEST_SANITIZERS "Enable sanitizers for Debug tests" OFF)
+if(ENABLE_TEST_COVERAGE)
+  target_compile_options(TestConfig INTERFACE "$<$<CONFIG:Debug>:--coverage;-fno-inline>")
+  target_link_options(TestConfig INTERFACE $<$<CONFIG:Debug>:--coverage>)
+endif()
+if(ENABLE_TEST_SANITIZERS)
+  target_compile_options(TestConfig INTERFACE $<$<CONFIG:Debug>:-fsanitize=undefined,address>)
+  target_link_options(TestConfig INTERFACE $<$<CONFIG:Debug>:-fsanitize=undefined,address>)
+endif()
+find_package(PkgConfig REQUIRED)
 
 add_executable(test_ocp_to_qp test_ocp_to_qp.cpp)
 target_link_libraries(test_ocp_to_qp PRIVATE TestConfig)

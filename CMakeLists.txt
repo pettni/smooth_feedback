@@ -1,15 +1,13 @@
 cmake_minimum_required(VERSION 3.15)
 project(smooth_feedback VERSION 0.0.1)
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+include(GNUInstallDirs)
 
 option(BUILD_BENCHMARKS "Build the benchmarks." OFF)
 option(BUILD_EXAMPLES "Build the examples." OFF)
 option(BUILD_TESTS "Build tests." OFF)
 
 find_package(Boost REQUIRED)
-find_package(PkgConfig REQUIRED)
 find_package(smooth REQUIRED)
 
 # ---------------------------------------------------------------------------------------
@@ -17,17 +15,17 @@ find_package(smooth REQUIRED)
 # ---------------------------------------------------------------------------------------
 
 add_library(feedback INTERFACE)
+add_library(smooth::feedback ALIAS feedback)
+target_compile_features(feedback INTERFACE cxx_std_20)
 target_include_directories(
   feedback INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-                     $<INSTALL_INTERFACE:include>
+                     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 target_link_libraries(feedback INTERFACE Boost::headers smooth::smooth)
 
 # ---------------------------------------------------------------------------------------
 # INSTALLATION
 # ---------------------------------------------------------------------------------------
-
-include(GNUInstallDirs)
 
 # Header files
 install(DIRECTORY ${PROJECT_SOURCE_DIR}/include/smooth
@@ -67,14 +65,14 @@ configure_package_config_file(
 
 # Generate VERSION file
 write_basic_package_version_file(
-  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Version.cmake
-  VERSION ${PACKAGE_VERSION}
+  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
+  VERSION ${PROJECT_VERSION}
   COMPATIBILITY SameMajorVersion
 )
 
 # Install CONFIG and VERSION files
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
-              ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Version.cmake
+              ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
         DESTINATION ${export_dest_dir}
 )
 
