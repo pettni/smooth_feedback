@@ -1,21 +1,12 @@
 var searchData=
 [
-  ['q_0',['Q',['../structsmooth_1_1feedback_1_1MPCWeights.html#a724e25e4cddff95d00df5c4b15d330b1',1,'smooth::feedback::MPCWeights::Q'],['../structsmooth_1_1feedback_1_1OCPSolution.html#ad3a63df7969b69b35d84a5da7fac171a',1,'smooth::feedback::OCPSolution::Q']]],
-  ['q_1',['q',['../structsmooth_1_1feedback_1_1QuadraticProgram.html#af9cfac2013f678eb683f2bf5fa8e5aee',1,'smooth::feedback::QuadraticProgram::q'],['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a7cff5c59c37d778e10785d29e7715989',1,'smooth::feedback::QuadraticProgramSparse::q']]],
-  ['qp_2',['qp',['../structsmooth_1_1feedback_1_1ASIFilterParams.html#a3307bb4c2dbd8faefaa35c6b4c0dab9d',1,'smooth::feedback::ASIFilterParams::qp'],['../structsmooth_1_1feedback_1_1MPCParams.html#a5fca7a42cfa6f39d314a0d3a6d207c99',1,'smooth::feedback::MPCParams::qp']]],
-  ['qp_20solver_3',['Fast QP Solver',['../index.html#autotoc_md8',1,'']]],
-  ['qp_2ehpp_4',['qp.hpp',['../qp_8hpp.html',1,'']]],
-  ['qp_5fsolver_2ehpp_5',['qp_solver.hpp',['../qp__solver_8hpp.html',1,'']]],
-  ['qpsol_5fto_5focpsol_6',['qpsol_to_ocpsol',['../ocp__to__qp_8hpp.html#a7e907e31a7faca2612afc5aab873b2fb',1,'smooth::feedback']]],
-  ['qpsolution_7',['QPSolution',['../structsmooth_1_1feedback_1_1QPSolution.html',1,'smooth::feedback']]],
-  ['qpsolution_3c_20m_2c_20n_2c_20scalar_20_3e_8',['QPSolution&lt; M, N, Scalar &gt;',['../structsmooth_1_1feedback_1_1QPSolution.html',1,'smooth::feedback']]],
-  ['qpsolutionstatus_9',['QPSolutionStatus',['../qp_8hpp.html#af9f448845abc374417b01864f1ae56c5',1,'smooth::feedback']]],
-  ['qpsolver_10',['QPSolver',['../classsmooth_1_1feedback_1_1QPSolver.html',1,'smooth::feedback::QPSolver&lt; Pbm &gt;'],['../classsmooth_1_1feedback_1_1QPSolver.html#a239f60d449635dc426309d0659896ee2',1,'smooth::feedback::QPSolver::QPSolver(const QPSolverParams &amp;prm={})'],['../classsmooth_1_1feedback_1_1QPSolver.html#ae7be1e7ced87d6a0558a34eb9ef839e7',1,'smooth::feedback::QPSolver::QPSolver(const Pbm &amp;pbm, const QPSolverParams &amp;prm={})'],['../classsmooth_1_1feedback_1_1QPSolver.html#a57b3ef3918f650beaff51402f8e4613f',1,'smooth::feedback::QPSolver::QPSolver(const QPSolver &amp;)=default'],['../classsmooth_1_1feedback_1_1QPSolver.html#ae19737d204ef6ae2c58a7d8c1e06f70a',1,'smooth::feedback::QPSolver::QPSolver(QPSolver &amp;&amp;) noexcept=default']]],
-  ['qpsolver_3c_20smooth_3a_3afeedback_3a_3aquadraticprogramsparse_3c_20double_20_3e_20_3e_11',['QPSolver&lt; smooth::feedback::QuadraticProgramSparse&lt; double &gt; &gt;',['../classsmooth_1_1feedback_1_1QPSolver.html',1,'smooth::feedback']]],
-  ['qpsolverparams_12',['QPSolverParams',['../structsmooth_1_1feedback_1_1QPSolverParams.html',1,'smooth::feedback']]],
-  ['qtf_13',['Qtf',['../structsmooth_1_1feedback_1_1MPCWeights.html#a7aaa56ab380f25489316eeccd1522a3c',1,'smooth::feedback::MPCWeights']]],
-  ['quadraticprogram_14',['QuadraticProgram',['../structsmooth_1_1feedback_1_1QuadraticProgram.html',1,'smooth::feedback']]],
-  ['quadraticprogram_3c_2d1_2c_20_2d1_2c_20double_20_3e_15',['QuadraticProgram&lt;-1, -1, double &gt;',['../structsmooth_1_1feedback_1_1QuadraticProgram.html',1,'smooth::feedback']]],
-  ['quadraticprogramsparse_16',['QuadraticProgramSparse',['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html',1,'smooth::feedback']]],
-  ['quadraticprogramsparse_3c_20double_20_3e_17',['QuadraticProgramSparse&lt; double &gt;',['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html',1,'smooth::feedback']]]
+  ['p_111',['P',['../structsmooth_1_1feedback_1_1QuadraticProgram.html#a0f23929c20ff8fd2c8ee6ca09b057e13',1,'smooth::feedback::QuadraticProgram::P()'],['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a8da2f569b867c08ee44ef5220e22b248',1,'smooth::feedback::QuadraticProgramSparse::P()']]],
+  ['pidparams_112',['PIDParams',['../structsmooth_1_1feedback_1_1PIDParams.html',1,'smooth::feedback']]],
+  ['plus_113',['plus',['../structsmooth_1_1feedback_1_1time__trait_3_01rclcpp_1_1Time_01_4.html#a9e7e4d0841eb6de3e142971443c64ebc',1,'smooth::feedback::time_trait&lt; rclcpp::Time &gt;']]],
+  ['polish_114',['polish',['../structsmooth_1_1feedback_1_1QPSolverParams.html#aa5a9bda5887e5eec02c9bdfdad3b1a7a',1,'smooth::feedback::QPSolverParams']]],
+  ['polish_5fiter_115',['polish_iter',['../structsmooth_1_1feedback_1_1QPSolverParams.html#aca78531f868b99ab481bcf3146b3ecfe',1,'smooth::feedback::QPSolverParams']]],
+  ['polish_5fqp_116',['polish_qp',['../qp__solver_8hpp.html#a36fb80ca3ba9f3b53ce13ae2af358bc6',1,'smooth::feedback::detail']]],
+  ['polishfailed_117',['PolishFailed',['../qp_8hpp.html#af9f448845abc374417b01864f1ae56c5a9dc0130434f81159ae1da5d0d87551ee',1,'smooth::feedback']]],
+  ['primal_118',['primal',['../structsmooth_1_1feedback_1_1QPSolution.html#a8d6fd927cdff30519dde786c1e220223',1,'smooth::feedback::QPSolution']]],
+  ['primalinfeasible_119',['PrimalInfeasible',['../qp_8hpp.html#af9f448845abc374417b01864f1ae56c5a190b2e9507159faf8c6939d98220a75e',1,'smooth::feedback']]]
 ];

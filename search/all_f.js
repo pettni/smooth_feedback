@@ -1,12 +1,20 @@
 var searchData=
 [
-  ['r_0',['R',['../structsmooth_1_1feedback_1_1MPCWeights.html#af518ed5d68d0f784b089018ff8369267',1,'smooth::feedback::MPCWeights']]],
-  ['refine_5ferrors_1',['refine_errors',['../classsmooth_1_1feedback_1_1Mesh.html#aea6f3e7ff1f0aa93a2a1a1c142ec6667',1,'smooth::feedback::Mesh']]],
-  ['refine_5fph_2',['refine_ph',['../classsmooth_1_1feedback_1_1Mesh.html#ab00cae1af33f3fe1dda4075fce59eef8',1,'smooth::feedback::Mesh']]],
-  ['relax_5fcost_3',['relax_cost',['../structsmooth_1_1feedback_1_1ASIFtoQPParams.html#a1ac57c1aaa7b3e8e77e7eabf8287a5aa',1,'smooth::feedback::ASIFtoQPParams']]],
-  ['reset_4',['reset',['../classsmooth_1_1feedback_1_1EKF.html#a2fdbc3ac62b4e9cb8c5b0fee204b350c',1,'smooth::feedback::EKF']]],
-  ['reset_5fintegral_5',['reset_integral',['../classsmooth_1_1feedback_1_1PID.html#a7be08a39f7cda290bcb58622eafbc9f3',1,'smooth::feedback::PID']]],
-  ['reset_5fwarmstart_6',['reset_warmstart',['../classsmooth_1_1feedback_1_1MPC.html#a67e103099e50664d3adc2935000d9c7c',1,'smooth::feedback::MPC']]],
-  ['rho_7',['rho',['../structsmooth_1_1feedback_1_1QPSolverParams.html#a12313e82b48be1c090051beefd1f2af7',1,'smooth::feedback::QPSolverParams']]],
-  ['ros_2ehpp_8',['ros.hpp',['../ros_8hpp.html',1,'']]]
+  ['q_120',['Q',['../structsmooth_1_1feedback_1_1OCPSolution.html#ad3a63df7969b69b35d84a5da7fac171a',1,'smooth::feedback::OCPSolution::Q()'],['../structsmooth_1_1feedback_1_1MPCWeights.html#a724e25e4cddff95d00df5c4b15d330b1',1,'smooth::feedback::MPCWeights::Q()']]],
+  ['q_121',['q',['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a7cff5c59c37d778e10785d29e7715989',1,'smooth::feedback::QuadraticProgramSparse::q()'],['../structsmooth_1_1feedback_1_1QuadraticProgram.html#af9cfac2013f678eb683f2bf5fa8e5aee',1,'smooth::feedback::QuadraticProgram::q()']]],
+  ['qp_122',['qp',['../structsmooth_1_1feedback_1_1MPCParams.html#a5fca7a42cfa6f39d314a0d3a6d207c99',1,'smooth::feedback::MPCParams::qp()'],['../structsmooth_1_1feedback_1_1ASIFilterParams.html#a3307bb4c2dbd8faefaa35c6b4c0dab9d',1,'smooth::feedback::ASIFilterParams::qp()']]],
+  ['qp_2ehpp_123',['qp.hpp',['../qp_8hpp.html',1,'']]],
+  ['qp_5fsolver_2ehpp_124',['qp_solver.hpp',['../qp__solver_8hpp.html',1,'']]],
+  ['qpsol_5fto_5focpsol_125',['qpsol_to_ocpsol',['../ocp__to__qp_8hpp.html#a7e907e31a7faca2612afc5aab873b2fb',1,'smooth::feedback']]],
+  ['qpsolution_126',['QPSolution',['../structsmooth_1_1feedback_1_1QPSolution.html',1,'smooth::feedback']]],
+  ['qpsolution_3c_20m_2c_20n_2c_20scalar_20_3e_127',['QPSolution&lt; M, N, Scalar &gt;',['../structsmooth_1_1feedback_1_1QPSolution.html',1,'smooth::feedback']]],
+  ['qpsolutionstatus_128',['QPSolutionStatus',['../qp_8hpp.html#af9f448845abc374417b01864f1ae56c5',1,'smooth::feedback']]],
+  ['qpsolver_129',['QPSolver',['../classsmooth_1_1feedback_1_1QPSolver.html#a239f60d449635dc426309d0659896ee2',1,'smooth::feedback::QPSolver::QPSolver(const QPSolverParams &amp;prm={})'],['../classsmooth_1_1feedback_1_1QPSolver.html#ae7be1e7ced87d6a0558a34eb9ef839e7',1,'smooth::feedback::QPSolver::QPSolver(const Pbm &amp;pbm, const QPSolverParams &amp;prm={})'],['../classsmooth_1_1feedback_1_1QPSolver.html#a57b3ef3918f650beaff51402f8e4613f',1,'smooth::feedback::QPSolver::QPSolver(const QPSolver &amp;)=default'],['../classsmooth_1_1feedback_1_1QPSolver.html#ae19737d204ef6ae2c58a7d8c1e06f70a',1,'smooth::feedback::QPSolver::QPSolver(QPSolver &amp;&amp;) noexcept=default'],['../classsmooth_1_1feedback_1_1QPSolver.html',1,'smooth::feedback::QPSolver&lt; Pbm &gt;']]],
+  ['qpsolver_3c_20smooth_3a_3afeedback_3a_3aquadraticprogramsparse_3c_20double_20_3e_20_3e_130',['QPSolver&lt; smooth::feedback::QuadraticProgramSparse&lt; double &gt; &gt;',['../classsmooth_1_1feedback_1_1QPSolver.html',1,'smooth::feedback']]],
+  ['qpsolverparams_131',['QPSolverParams',['../structsmooth_1_1feedback_1_1QPSolverParams.html',1,'smooth::feedback']]],
+  ['qtf_132',['Qtf',['../structsmooth_1_1feedback_1_1MPCWeights.html#a7aaa56ab380f25489316eeccd1522a3c',1,'smooth::feedback::MPCWeights']]],
+  ['quadraticprogram_133',['QuadraticProgram',['../structsmooth_1_1feedback_1_1QuadraticProgram.html',1,'smooth::feedback']]],
+  ['quadraticprogram_3c_2d1_2c_20_2d1_2c_20double_20_3e_134',['QuadraticProgram&lt;-1, -1, double &gt;',['../structsmooth_1_1feedback_1_1QuadraticProgram.html',1,'smooth::feedback']]],
+  ['quadraticprogramsparse_135',['QuadraticProgramSparse',['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html',1,'smooth::feedback']]],
+  ['quadraticprogramsparse_3c_20double_20_3e_136',['QuadraticProgramSparse&lt; double &gt;',['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html',1,'smooth::feedback']]]
 ];

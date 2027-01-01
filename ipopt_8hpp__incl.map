@@ -1,19 +1,11 @@
 <map id="include/smooth/feedback/compat/ipopt.hpp" name="include/smooth/feedback/compat/ipopt.hpp">
-<area shape="rect" id="Node000001" title="Solve nonlinear programs with Ipopt." alt="" coords="214,5,380,46"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,155,120"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,49,129,91,127,86,242,44"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="178,94,291,120"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="284,48,256,83,252,80,280,45"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="314,94,406,120"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="315,45,343,80,339,83,311,48"/>
-<area shape="rect" id="Node000005" href="$nlp_8hpp.html" title="Nonlinear program definition." alt="" coords="430,94,596,120"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="352,44,467,86,465,91,350,49"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="352,168,405,193"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="492,123,416,162,414,158,489,118"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="430,168,496,193"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="507,121,482,156,478,153,503,118"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="520,168,605,193"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="524,118,548,153,544,156,519,121"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="630,168,728,193"/>
-<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="542,118,638,159,636,164,540,123"/>
+<area shape="rect" id="node1" title="Solve nonlinear programs with Ipopt." alt="" coords="216,5,383,47"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,95,156,121"/>
+<area shape="rect" id="node3" title=" " alt="" coords="180,95,293,121"/>
+<area shape="rect" id="node4" title=" " alt="" coords="317,95,409,121"/>
+<area shape="rect" id="node5" href="$nlp_8hpp.html" title="Nonlinear program definition." alt="" coords="433,95,600,121"/>
+<area shape="rect" id="node6" title=" " alt="" coords="355,169,409,196"/>
+<area shape="rect" id="node7" title=" " alt="" coords="433,169,499,196"/>
+<area shape="rect" id="node8" title=" " alt="" coords="523,169,609,196"/>
+<area shape="rect" id="node9" title=" " alt="" coords="633,169,731,196"/>
 </map>

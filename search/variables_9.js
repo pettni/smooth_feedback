@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['max_5fiter_0',['max_iter',['../structsmooth_1_1feedback_1_1QPSolverParams.html#a24ef03d60c70af07fdd7b3adb233e2c4',1,'smooth::feedback::QPSolverParams']]],
-  ['max_5ftime_1',['max_time',['../structsmooth_1_1feedback_1_1QPSolverParams.html#a5c2cccec6a21d902a8fa12bc85cf92a2',1,'smooth::feedback::QPSolverParams']]]
+  ['l_317',['l',['../structsmooth_1_1feedback_1_1ManifoldBounds.html#a90ac2651e3f1dcbb614137fc7f3bef73',1,'smooth::feedback::ManifoldBounds::l()'],['../structsmooth_1_1feedback_1_1QuadraticProgram.html#abb1555f458de94ff6c13ff522fa1ad58',1,'smooth::feedback::QuadraticProgram::l()'],['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a59fa967c2807534e8f749993b4c82d9d',1,'smooth::feedback::QuadraticProgramSparse::l()']]],
+  ['lambda_318',['lambda',['../structsmooth_1_1feedback_1_1MeshValue_3_012_01_4.html#aaafd453f6293cf44996ed65196ac65bb',1,'smooth::feedback::MeshValue&lt; 2 &gt;::lambda()'],['../structsmooth_1_1feedback_1_1NLPSolution.html#a71bc6ea4c8baf88fea1251e56037c3bb',1,'smooth::feedback::NLPSolution::lambda()']]],
+  ['lambda_5fce_319',['lambda_ce',['../structsmooth_1_1feedback_1_1OCPSolution.html#aad7eed4e3debb84106b430cec6732bf5',1,'smooth::feedback::OCPSolution']]],
+  ['lambda_5fcr_320',['lambda_cr',['../structsmooth_1_1feedback_1_1OCPSolution.html#a38c650d931b3017756a52e00ab94c90d',1,'smooth::feedback::OCPSolution']]],
+  ['lambda_5fdyn_321',['lambda_dyn',['../structsmooth_1_1feedback_1_1OCPSolution.html#abeb63c83ce29ee5589e1e18960c56a06',1,'smooth::feedback::OCPSolution']]],
+  ['lambda_5fq_322',['lambda_q',['../structsmooth_1_1feedback_1_1OCPSolution.html#acbfc62aecff77f61d0fe1eaec1119317',1,'smooth::feedback::OCPSolution']]]
 ];

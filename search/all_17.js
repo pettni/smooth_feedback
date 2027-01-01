@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['_7empc_0',['~MPC',['../classsmooth_1_1feedback_1_1MPC.html#a28d8c2d7111795cc0fe9de527753af97',1,'smooth::feedback::MPC']]],
-  ['_7epid_1',['~PID',['../classsmooth_1_1feedback_1_1PID.html#af4c37464a7349a495eccfab1c964dd8c',1,'smooth::feedback::PID']]],
-  ['_7eqpsolver_2',['~QPSolver',['../classsmooth_1_1feedback_1_1QPSolver.html#aa2e9d09704009eab6c24e1e3f22ece3f',1,'smooth::feedback::QPSolver']]]
+  ['zl_182',['zl',['../structsmooth_1_1feedback_1_1NLPSolution.html#a62360517d1c05ab55cf6718d5be7992c',1,'smooth::feedback::NLPSolution']]],
+  ['zu_183',['zu',['../structsmooth_1_1feedback_1_1NLPSolution.html#ae7be9aedf9e0bed6fbae52a761a588b8',1,'smooth::feedback::NLPSolution']]]
 ];

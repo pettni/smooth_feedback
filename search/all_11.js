@@ -1,15 +1,19 @@
 var searchData=
 [
-  ['t_0',['T',['../structsmooth_1_1feedback_1_1ASIFilterParams.html#af2b8a4c5d58093b6293c51286c895dff',1,'smooth::feedback::ASIFilterParams::T'],['../structsmooth_1_1feedback_1_1ASIFProblem.html#ac0cb570cac3d5e8c5c993f0da432972a',1,'smooth::feedback::ASIFProblem::T']]],
-  ['t0_1',['t0',['../structsmooth_1_1feedback_1_1OCPSolution.html#a7d54f0b7a076ef5074b55aa689486971',1,'smooth::feedback::OCPSolution']]],
-  ['test_5focp_5fderivatives_2',['test_ocp_derivatives',['../ocp_8hpp.html#ab6d2c2b6bf1d2dd09c2d7ed215f806b6',1,'smooth::feedback']]],
-  ['tf_3',['tf',['../structsmooth_1_1feedback_1_1MPCParams.html#a0821ab91502939532f45a14295b37a6e',1,'smooth::feedback::MPCParams::tf'],['../structsmooth_1_1feedback_1_1OCPSolution.html#a6ed75e65081573e292e618c630f66011',1,'smooth::feedback::OCPSolution::tf']]],
-  ['theta_4',['theta',['../structsmooth_1_1feedback_1_1OCP.html#a5bfd4ce7b7f2929684382a5220925c21',1,'smooth::feedback::OCP']]],
-  ['time_5ftrait_5',['time_trait',['../structsmooth_1_1feedback_1_1time__trait.html',1,'smooth::feedback']]],
-  ['time_5ftrait_3c_20rclcpp_3a_3atime_20_3e_6',['time_trait&lt; rclcpp::Time &gt;',['../structsmooth_1_1feedback_1_1time__trait_3_01rclcpp_1_1Time_01_4.html',1,'smooth::feedback']]],
-  ['time_5ftrait_3c_20std_3a_3achrono_3a_3aduration_3c_20rep_2c_20ratio_20_3e_20_3e_7',['time_trait&lt; std::chrono::duration&lt; Rep, Ratio &gt; &gt;',['../structsmooth_1_1feedback_1_1time__trait_3_01std_1_1chrono_1_1duration_3_01Rep_00_01Ratio_01_4_01_4.html',1,'smooth::feedback']]],
-  ['time_5ftrait_3c_20std_3a_3achrono_3a_3atime_5fpoint_3c_20clock_2c_20duration_20_3e_20_3e_8',['time_trait&lt; std::chrono::time_point&lt; Clock, Duration &gt; &gt;',['../structsmooth_1_1feedback_1_1time__trait_3_01std_1_1chrono_1_1time__point_3_01Clock_00_01Duration_01_4_01_4.html',1,'smooth::feedback']]],
-  ['time_5ftrait_3c_20t_20_3e_9',['time_trait&lt; T &gt;',['../structsmooth_1_1feedback_1_1time__trait_3_01T_01_4.html',1,'smooth::feedback']]],
-  ['todo_20list_10',['Todo List',['../todo.html',1,'']]],
-  ['trajectoryreturnt_11',['TrajectoryReturnT',['../classsmooth_1_1feedback_1_1PID.html#a40e54fcc79db954501ab9754c5dfa695',1,'smooth::feedback::PID']]]
+  ['scale_142',['scale',['../classsmooth_1_1feedback_1_1QPSolver.html#aafe57eef4abfe35b417b2b28c75909f9',1,'smooth::feedback::QPSolver']]],
+  ['scaling_143',['scaling',['../structsmooth_1_1feedback_1_1QPSolverParams.html#a376640aa39c3016d33ad922653236649',1,'smooth::feedback::QPSolverParams']]],
+  ['set_5fudes_144',['set_udes',['../classsmooth_1_1feedback_1_1MPC.html#ab3b7acfe0de48b39dafc7c9a6486b7c7',1,'smooth::feedback::MPC::set_udes(std::function&lt; U(T)&gt; &amp;&amp;u_des)'],['../classsmooth_1_1feedback_1_1MPC.html#af3b49f2640ca000dadb8be0b62d9a822',1,'smooth::feedback::MPC::set_udes(const std::function&lt; U(T)&gt; &amp;u_des)']]],
+  ['set_5fzero_145',['set_zero',['../mesh__function_8hpp.html#a47d0aa908b2b5b4abd0d2e20d9af577d',1,'smooth::feedback']]],
+  ['sigma_146',['sigma',['../structsmooth_1_1feedback_1_1QPSolverParams.html#af1bf675148e3597d0c7530a26a2e59c5',1,'smooth::feedback::QPSolverParams']]],
+  ['smooth_5ffeedback_3a_20control_20and_20estimation_20on_20lie_20groups_147',['smooth_feedback: Control and estimation on Lie groups',['../index.html',1,'']]],
+  ['sol_148',['sol',['../classsmooth_1_1feedback_1_1QPSolver.html#a21d34c45d7a334489c97256a802a554d',1,'smooth::feedback::QPSolver::sol()'],['../classsmooth_1_1feedback_1_1IpoptNLP.html#a19327cafc450b4d10f87771b331ace6c',1,'smooth::feedback::IpoptNLP::sol()']]],
+  ['solution_149',['Solution',['../structsmooth_1_1feedback_1_1OCP.html#ae1bea88bf72b7fdc826982499d264b3b',1,'smooth::feedback::OCP']]],
+  ['solve_150',['solve',['../classsmooth_1_1feedback_1_1QPSolver.html#aceb4e2b4c47145b9e915a18508a48391',1,'smooth::feedback::QPSolver']]],
+  ['solve_5fnlp_5fipopt_151',['solve_nlp_ipopt',['../ipopt_8hpp.html#ae4777257d03201dc6a424b76494e0e87',1,'smooth::feedback']]],
+  ['solve_5fqp_152',['solve_qp',['../qp__solver_8hpp.html#a2151e5a179ada80d491aaaa0e0e88479',1,'smooth::feedback']]],
+  ['solve_5fqp_5fosqp_153',['solve_qp_osqp',['../osqp_8hpp.html#a13c9f3d6bd1400fa632abe458b8f0a0d',1,'smooth::feedback']]],
+  ['sparse_2ehpp_154',['sparse.hpp',['../sparse_8hpp.html',1,'']]],
+  ['status_155',['Status',['../structsmooth_1_1feedback_1_1NLPSolution.html#a0eef2fdf38dd3ea8e2473360fbd34fe8',1,'smooth::feedback::NLPSolution']]],
+  ['status_156',['status',['../structsmooth_1_1feedback_1_1NLPSolution.html#aa83844b0fd1dfc0d9f453671a2082e0a',1,'smooth::feedback::NLPSolution']]],
+  ['stop_5fcheck_5fiter_157',['stop_check_iter',['../structsmooth_1_1feedback_1_1QPSolverParams.html#a19bc1cf5805ff6505ca8b855650d1592',1,'smooth::feedback::QPSolverParams']]]
 ];

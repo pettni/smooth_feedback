@@ -1,9 +1,6 @@
 <map id="include/smooth/feedback/collocation/mesh_function.hpp" name="include/smooth/feedback/collocation/mesh_function.hpp">
-<area shape="rect" id="Node000001" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="83,5,283,46"/>
-<area shape="rect" id="Node000002" href="$ocp__to__nlp_8hpp.html" title="Formulate optimal control problem as a nonlinear program." alt="" coords="5,94,172,135"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,59,112,96,108,92,149,55"/>
-<area shape="rect" id="Node000003" href="$ocp__to__qp_8hpp.html" title="Formulate optimal control problem as a quadratic program." alt="" coords="196,94,362,135"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,55,259,92,256,96,215,59"/>
-<area shape="rect" id="Node000004" href="$mpc_8hpp_source.html" title=" " alt="" coords="196,183,362,223"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="282,150,282,182,276,182,276,150"/>
+<area shape="rect" id="node1" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="83,5,284,47"/>
+<area shape="rect" id="node2" href="$ocp__to__nlp_8hpp.html" title="Formulate optimal control problem as a nonlinear program." alt="" coords="5,95,172,136"/>
+<area shape="rect" id="node3" href="$ocp__to__qp_8hpp.html" title="Formulate optimal control problem as a quadratic program." alt="" coords="196,95,363,136"/>
+<area shape="rect" id="node4" href="$mpc_8hpp_source.html" title=" " alt="" coords="196,184,363,225"/>
 </map>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['covt_0',['CovT',['../classsmooth_1_1feedback_1_1EKF.html#abdb9a209abdce27df2a577576c78ac69',1,'smooth::feedback::EKF']]]
+  ['solution_363',['Solution',['../structsmooth_1_1feedback_1_1OCP.html#ae1bea88bf72b7fdc826982499d264b3b',1,'smooth::feedback::OCP']]]
 ];

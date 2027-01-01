@@ -1,11 +1,7 @@
 <map id="include/smooth/feedback/compat/ros.hpp" name="include/smooth/feedback/compat/ros.hpp">
-<area shape="rect" id="Node000001" title="Specialization of traits for ROS types." alt="" coords="60,5,226,46"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,115,120"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,48,86,85,82,81,120,44"/>
-<area shape="rect" id="Node000003" href="$time_8hpp_source.html" title=" " alt="" coords="138,94,312,120"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,44,203,81,200,85,161,48"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="148,168,209,193"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,121,197,156,193,153,215,118"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="234,168,308,193"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="235,118,257,153,253,156,231,121"/>
+<area shape="rect" id="node1" title="Specialization of traits for ROS types." alt="" coords="60,5,227,47"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,95,116,121"/>
+<area shape="rect" id="node3" href="$time_8hpp_source.html" title=" " alt="" coords="140,95,315,121"/>
+<area shape="rect" id="node4" title=" " alt="" coords="150,169,211,196"/>
+<area shape="rect" id="node5" title=" " alt="" coords="235,169,310,196"/>
 </map>
