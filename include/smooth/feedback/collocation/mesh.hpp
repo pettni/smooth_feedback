@@ -147,17 +147,16 @@ public:
     assert(i < intervals_.size());
     if (D > Kmax || intervals_[i].K > Kmax) {
       // refine by splitting interval into n intervals, each with degree Kmin_
-      std::size_t n = std::max<std::size_t>(2u, (D + Kmin - 1) / Kmin);
+      const std::size_t n = std::max<std::size_t>(2u, (D + Kmin - 1) / Kmin);
 
       const double tau0 = intervals_[i].tau0;
       const double tauf = i + 1 < intervals_.size() ? intervals_[i + 1].tau0 : 1.;
       const double taum = (tauf - tau0) / static_cast<double>(n);
 
-      while (n-- > 1) {
-        intervals_.insert(
-          std::next(intervals_.begin(), static_cast<intptr_t>(i + 1)),
-          Interval{.K = Kmin, .tau0 = tau0 + static_cast<double>(n) * taum});
-      }
+      // Open the gap once so each following interval moves at most once.
+      intervals_.insert(
+        std::next(intervals_.begin(), static_cast<std::ptrdiff_t>(i + 1)), n - 1, Interval{.K = Kmin, .tau0 = tau0});
+      for (std::size_t j = 1; j < n; ++j) { intervals_[i + j].tau0 = tau0 + static_cast<double>(j) * taum; }
     } else if (D < intervals_[i].K) {
       return;
     } else if (D <= Kmax) {
