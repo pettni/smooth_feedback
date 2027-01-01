@@ -2,123 +2,62 @@ name: build_and_test
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
-  workflow_dispatch: ~
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         build_type: [Debug, Release]
 
     steps:
-    - uses: actions/checkout@v2
+      - uses: actions/checkout@v7.0.1
 
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
-          libboost-dev                                  \
-          libgtest-dev                                  \
-          coinor-libipopt-dev
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev coinor-libipopt-dev lcov
 
-    - name: Install Eigen 3.4
-      run: |
-        git clone --branch 3.4.0 https://gitlab.com/libeigen/eigen.git ${{ github.workspace }}/deps/eigen
-        cmake                                           \
-          -S ${{ github.workspace }}/deps/eigen         \
-          -B ${{ github.workspace }}/deps/eigen/build
-        cmake --build ${{ github.workspace }}/deps/eigen/build
-        sudo cmake --install ${{ github.workspace }}/deps/eigen/build
+      - name: Install autodiff
+        run: |
+          git clone --depth 1 --branch v1.1.2 https://github.com/autodiff/autodiff.git deps/autodiff
+          cmake -S deps/autodiff -B deps/autodiff/build -G Ninja \
+            -DAUTODIFF_BUILD_EXAMPLES=OFF -DAUTODIFF_BUILD_TESTS=OFF \
+            -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
+          sudo cmake --install deps/autodiff/build
 
-    - name: Install smooth
-      run: |
-        git clone https://github.com/pettni/smooth.git ${{ github.workspace }}/deps/smooth
-        cmake                                           \
-          -S ${{ github.workspace }}/deps/smooth        \
-          -B ${{ github.workspace }}/deps/smooth/build  \
-          -DBUILD_EXAMPLES=OFF \
-          -DBUILD_TESTS=OFF
-        cmake --build ${{ github.workspace }}/deps/smooth/build
-        sudo cmake --install ${{ github.workspace }}/deps/smooth/build
+      - name: Install smooth
+        run: |
+          git clone --depth 1 https://github.com/pettni/smooth.git deps/smooth
+          cmake -S deps/smooth -B deps/smooth/build -G Ninja
+          sudo cmake --install deps/smooth/build
 
-    - name: Configure CMake
-      run: |
-        cmake -B ${{ github.workspace }}/build          \
-        -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}     \
-        -DBUILD_BENCHMARKS=OFF                          \
-        -DBUILD_TESTS=ON                                \
-        -DBUILD_EXAMPLES=ON
+      - name: Build and test
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+            -DBUILD_TESTS=ON -DBUILD_EXAMPLES=ON -DCMAKE_REQUIRE_FIND_PACKAGE_autodiff=ON \
+            -DCMAKE_CXX_FLAGS_DEBUG="-g --coverage -fno-inline"
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure --no-tests=error
 
-    - name: Build
-      working-directory: ${{ github.workspace }}/build
-      run: make -j2
+      - name: Collect coverage
+        if: matrix.build_type == 'Debug'
+        run: |
+          lcov --capture --directory build/tests/CMakeFiles --no-external --base-directory "$PWD" -o coverage.info
+          lcov --list coverage.info
 
-    - name: Test
-      working-directory: ${{ github.workspace }}/build
-      run: make test
-
-  codecov:
-    needs: [build]
-
-    runs-on: ubuntu-22.04
-
-    steps:
-    - uses: actions/checkout@v2
-
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
-        lcov                                            \
-        libboost-dev                                    \
-        libgtest-dev                                    \
-        coinor-libipopt-dev
-
-    - name: Install Eigen 3.4
-      run: |
-        git clone --branch 3.4.0 https://gitlab.com/libeigen/eigen.git ${{ github.workspace }}/deps/eigen
-        cmake \
-          -S ${{ github.workspace }}/deps/eigen         \
-          -B ${{ github.workspace }}/deps/eigen/build
-        cmake --build ${{ github.workspace }}/deps/eigen/build
-        sudo cmake --install ${{ github.workspace }}/deps/eigen/build
-
-    - name: Install smooth
-      run: |
-        git clone https://github.com/pettni/smooth.git ${{ github.workspace }}/deps/smooth
-        cmake                                          \
-          -S ${{ github.workspace }}/deps/smooth       \
-          -B ${{ github.workspace }}/deps/smooth/build \
-          -DBUILD_EXAMPLES=OFF \
-          -DBUILD_TESTING=OFF
-        cmake --build ${{ github.workspace }}/deps/smooth/build
-        sudo cmake --install ${{ github.workspace }}/deps/smooth/build
-
-    - name: Configure CMake
-      run: |
-        cmake -B ${{ github.workspace }}/build            \
-        -DCMAKE_BUILD_TYPE=Debug                          \
-        -DCMAKE_CXX_FLAGS="-O0 -g --coverage -fno-inline" \
-        -DCMAKE_EXE_LINKER_FLAGS="--coverage"             \
-        -DBUILD_TESTS=ON                                  \
-        -DBUILD_EXAMPLES=OFF
-
-    - name: Build
-      working-directory: ${{ github.workspace }}/build
-      run: make -j2
-
-    - name: Test
-      working-directory: ${{ github.workspace }}/build
-      run: make test
-
-    - name: Analyze coverage
-      working-directory: ${{ github.workspace }}
-      run: |
-        lcov -c --no-external --directory include -d build/tests/CMakeFiles -o coverage.info
-        lcov --list coverage.info
-        bash <(curl -s https://codecov.io/bash) -f coverage.info -t ${{ secrets.CODECOV_TOKEN }}
+      - uses: codecov/codecov-action@v7.2.0
+        if: matrix.build_type == 'Debug'
+        with:
+          files: coverage.info
+          disable_search: true
+          token: ${{ secrets.CODECOV_TOKEN }}
