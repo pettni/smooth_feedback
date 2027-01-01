@@ -1,25 +1,39 @@
-name: build_and_test
+name: CI
 
 on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 2
+
 jobs:
   build:
+    name: build (${{ matrix.build_type }})
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        build_type: [Debug, Release]
+        include:
+          - build_type: Debug
+            preset: ci-debug
+          - build_type: Release
+            preset: ci-release
 
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -30,7 +44,10 @@ jobs:
 
       - name: Install autodiff
         run: |
-          git clone --depth 1 --branch v1.1.2 https://github.com/autodiff/autodiff.git deps/autodiff
+          git init deps/autodiff
+          # autodiff v1.1.2
+          git -C deps/autodiff fetch --depth 1 https://github.com/autodiff/autodiff.git 2e2f3a2b16afcd9c04e76c8a689e9fd23ff78679
+          git -C deps/autodiff checkout --detach FETCH_HEAD
           cmake -S deps/autodiff -B deps/autodiff/build -G Ninja \
             -DAUTODIFF_BUILD_EXAMPLES=OFF -DAUTODIFF_BUILD_TESTS=OFF \
             -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
@@ -44,19 +61,18 @@ jobs:
 
       - name: Build and test
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
-            -DBUILD_TESTS=ON -DBUILD_EXAMPLES=ON -DCMAKE_REQUIRE_FIND_PACKAGE_autodiff=ON \
-            -DCMAKE_CXX_FLAGS_DEBUG="-g --coverage -fno-inline"
-          cmake --build build --parallel 2
-          ctest --test-dir build --output-on-failure --no-tests=error
+          cmake --preset ci
+          cmake --build --preset ${{ matrix.preset }}
+          ctest --preset ${{ matrix.preset }}
 
       - name: Collect coverage
         if: matrix.build_type == 'Debug'
         run: |
-          lcov --capture --directory build/tests/CMakeFiles --no-external --base-directory "$PWD" -o coverage.info
+          # GCC can report different end lines for the same GoogleTest macro.
+          lcov --capture --ignore-errors mismatch --directory build/ci/tests/CMakeFiles --no-external --base-directory "$PWD" -o coverage.info
           lcov --list coverage.info
 
-      - uses: codecov/codecov-action@v7.2.0
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         if: matrix.build_type == 'Debug'
         with:
           files: coverage.info

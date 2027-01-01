@@ -17,6 +17,14 @@ Replace `jacobian(args...)` with `value_and_jacobian(args...)` returning
 `std::make_tuple(value, J)`. Keep `operator()` for value-only calls and `hessian()` for second derivatives.
 See [the double integrator](examples/ocp_doubleintegrator.hpp) for a complete example.
 
+## CMake presets
+
+With CMake 3.25 or newer, Ninja and the test dependencies installed, run
+`cmake --preset default`, then `cmake --build --preset debug` and
+`ctest --preset debug`. Use `release` for an optimized build.
+`cmake --workflow --preset ci` runs both configurations. CI requires autodiff 1.x and enables
+coverage and sanitizers in Debug.
+
 ## Control on Lie groups
 
 These controllers are implemented for systems with dynamics on the form
