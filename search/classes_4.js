@@ -11,11 +11,9 @@ var searchData=
   ['mpc_8',['MPC',['../classsmooth_1_1feedback_1_1MPC.html',1,'smooth::feedback']]],
   ['mpcce_9',['MPCCE',['../structsmooth_1_1feedback_1_1detail_1_1MPCCE.html',1,'smooth::feedback::detail']]],
   ['mpccr_10',['MPCCR',['../structsmooth_1_1feedback_1_1detail_1_1MPCCR.html',1,'smooth::feedback::detail']]],
-  ['mpccr_3c_20t_2c_20x_2c_20u_2c_20cr_2c_20diff_3a_3atype_3a_3adefault_20_3e_11',['MPCCR&lt; T, X, U, CR, diff::Type::Default &gt;',['../structsmooth_1_1feedback_1_1detail_1_1MPCCR.html',1,'smooth::feedback::detail']]],
-  ['mpcdyn_12',['MPCDyn',['../structsmooth_1_1feedback_1_1detail_1_1MPCDyn.html',1,'smooth::feedback::detail']]],
-  ['mpcdyn_3c_20t_2c_20x_2c_20u_2c_20f_2c_20diff_3a_3atype_3a_3adefault_20_3e_13',['MPCDyn&lt; T, X, U, F, diff::Type::Default &gt;',['../structsmooth_1_1feedback_1_1detail_1_1MPCDyn.html',1,'smooth::feedback::detail']]],
-  ['mpcintegrand_14',['MPCIntegrand',['../structsmooth_1_1feedback_1_1detail_1_1MPCIntegrand.html',1,'smooth::feedback::detail']]],
-  ['mpcobj_15',['MPCObj',['../structsmooth_1_1feedback_1_1detail_1_1MPCObj.html',1,'smooth::feedback::detail']]],
-  ['mpcparams_16',['MPCParams',['../structsmooth_1_1feedback_1_1MPCParams.html',1,'smooth::feedback']]],
-  ['mpcweights_17',['MPCWeights',['../structsmooth_1_1feedback_1_1MPCWeights.html',1,'smooth::feedback']]]
+  ['mpcdyn_11',['MPCDyn',['../structsmooth_1_1feedback_1_1detail_1_1MPCDyn.html',1,'smooth::feedback::detail']]],
+  ['mpcintegrand_12',['MPCIntegrand',['../structsmooth_1_1feedback_1_1detail_1_1MPCIntegrand.html',1,'smooth::feedback::detail']]],
+  ['mpcobj_13',['MPCObj',['../structsmooth_1_1feedback_1_1detail_1_1MPCObj.html',1,'smooth::feedback::detail']]],
+  ['mpcparams_14',['MPCParams',['../structsmooth_1_1feedback_1_1MPCParams.html',1,'smooth::feedback']]],
+  ['mpcweights_15',['MPCWeights',['../structsmooth_1_1feedback_1_1MPCWeights.html',1,'smooth::feedback']]]
 ];

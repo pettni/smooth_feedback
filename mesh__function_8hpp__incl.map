@@ -1,20 +1,39 @@
 <map id="include/smooth/feedback/collocation/mesh_function.hpp" name="include/smooth/feedback/collocation/mesh_function.hpp">
-<area shape="rect" id="node1" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="151,5,352,45"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,93,100,119"/>
-<area shape="rect" id="node3" title=" " alt="" coords="90,255,189,280"/>
-<area shape="rect" id="node4" title=" " alt="" coords="652,93,763,119"/>
-<area shape="rect" id="node5" href="$mesh_8hpp.html" title="Refinable Legendre&#45;Gauss&#45;Radau mesh of time interval [0, 1]." alt="" coords="549,93,628,119"/>
-<area shape="rect" id="node16" href="$sparse_8hpp.html" title="Sparse matrix utilities." alt="" coords="176,167,327,207"/>
-<area shape="rect" id="node6" title=" " alt="" coords="351,174,413,199"/>
-<area shape="rect" id="node7" title=" " alt="" coords="437,174,487,199"/>
-<area shape="rect" id="node8" title=" " alt="" coords="511,174,570,199"/>
-<area shape="rect" id="node9" title=" " alt="" coords="594,174,679,199"/>
-<area shape="rect" id="node10" title=" " alt="" coords="704,174,780,199"/>
-<area shape="rect" id="node11" title=" " alt="" coords="805,174,962,199"/>
-<area shape="rect" id="node12" title=" " alt="" coords="986,174,1138,199"/>
-<area shape="rect" id="node13" title=" " alt="" coords="1162,174,1381,199"/>
-<area shape="rect" id="node14" href="$traits_8hpp_source.html" title=" " alt="" coords="1405,174,1583,199"/>
-<area shape="rect" id="node15" title=" " alt="" coords="1453,255,1535,280"/>
-<area shape="rect" id="node17" title=" " alt="" coords="215,255,283,280"/>
-<area shape="rect" id="node18" title=" " alt="" coords="307,255,374,280"/>
+<area shape="rect" id="Node000001" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="148,5,349,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,100,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,49,98,90,96,85,199,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="89,256,187,282"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,48,200,101,164,169,152,206,145,241,139,240,147,205,159,167,196,98,232,45"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="643,94,752,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="349,42,629,91,628,96,348,47"/>
+<area shape="rect" id="Node000005" href="$mesh_8hpp.html" title="Refinable Legendre&#45;Gauss&#45;Radau mesh of time interval [0, 1]." alt="" coords="542,94,619,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="332,44,527,90,526,95,331,49"/>
+<area shape="rect" id="Node000016" href="$sparse_8hpp.html" title="Sparse matrix utilities." alt="" coords="174,168,323,208"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="251,47,251,152,246,152,246,47"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="348,175,408,201"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="547,123,420,170,418,171,416,166,418,165,545,118"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="432,175,481,201"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="563,122,490,169,487,164,560,118"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="505,175,562,201"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="576,121,551,163,547,160,571,119"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="586,175,671,201"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="590,119,616,161,611,163,586,121"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="695,175,770,201"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="605,118,697,165,694,170,602,122"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="794,175,951,201"/>
+<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="620,116,813,168,812,173,619,121"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="974,175,1126,201"/>
+<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="620,115,632,117,725,132,797,141,870,150,964,165,983,169,982,174,963,170,870,155,797,147,724,138,631,122,619,120"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1150,175,1368,201"/>
+<area shape="poly" id="edge12_Node000005_Node000013" title=" " alt="" coords="620,115,632,117,773,136,884,144,996,151,1138,165,1172,170,1172,175,1138,170,995,156,884,149,773,141,631,122,619,120"/>
+<area shape="rect" id="Node000014" href="$traits_8hpp_source.html" title=" " alt="" coords="1393,175,1571,201"/>
+<area shape="poly" id="edge13_Node000005_Node000014" title=" " alt="" coords="620,115,632,117,745,131,841,139,1006,143,1170,147,1267,153,1381,165,1410,169,1409,175,1380,170,1267,158,1170,152,1005,149,841,144,744,136,631,122,619,120"/>
+<area shape="poly" id="edge15_Node000005_Node000016" title=" " alt="" coords="542,120,339,168,337,163,541,115"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1441,256,1522,282"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="1484,201,1484,240,1479,240,1479,201"/>
+<area shape="poly" id="edge18_Node000016_Node000003" title=" " alt="" coords="223,211,169,249,166,245,220,207"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="212,256,280,282"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="251,209,249,241,244,241,245,209"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="303,256,370,282"/>
+<area shape="poly" id="edge17_Node000016_Node000018" title=" " alt="" coords="272,207,313,244,310,248,268,211"/>
 </map>

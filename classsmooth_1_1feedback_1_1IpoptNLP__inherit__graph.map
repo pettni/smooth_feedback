@@ -1,4 +1,5 @@
 <map id="smooth::feedback::IpoptNLP&lt; Problem &gt;" name="smooth::feedback::IpoptNLP&lt; Problem &gt;">
-<area shape="rect" id="node1" title="Ipopt interface to solve NLPs." alt="" coords="5,79,192,119"/>
-<area shape="rect" id="node2" title=" " alt="" coords="53,5,145,31"/>
+<area shape="rect" id="Node000001" title="Ipopt interface to solve NLPs." alt="" coords="5,79,191,120"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="52,5,144,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,46,101,79,95,79,95,46"/>
 </map>

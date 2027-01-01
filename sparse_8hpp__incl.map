@@ -1,6 +1,9 @@
 <map id="include/smooth/feedback/utils/sparse.hpp" name="include/smooth/feedback/utils/sparse.hpp">
-<area shape="rect" id="node1" title="Sparse matrix utilities." alt="" coords="48,5,215,45"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,93,73,119"/>
-<area shape="rect" id="node3" title=" " alt="" coords="98,93,165,119"/>
-<area shape="rect" id="node4" title=" " alt="" coords="189,93,287,119"/>
+<area shape="rect" id="Node000001" title="Sparse matrix utilities." alt="" coords="46,5,213,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,73,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,48,66,86,63,82,106,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="96,94,163,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,46,132,78,127,78,127,46"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="187,94,286,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,44,210,82,206,87,154,49"/>
 </map>
