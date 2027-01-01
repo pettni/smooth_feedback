@@ -32,10 +32,10 @@ struct XDes
     return xdes(t_abs);
   };
 
-  Tangent<X> jacobian(const double t_rel) const
+  auto value_and_jacobian(const double t_rel) const
   {
     const T t_abs = time_trait<T>::plus(t0, t_rel);
-    return dxdes(t_abs);
+    return std::make_tuple(xdes(t_abs), dxdes(t_abs));
   }
 };
 
@@ -93,11 +93,10 @@ struct MPCObj
     }
   }
 
-  Eigen::RowVector<double, 1 + 2 * Nx + 1>
-  jacobian(const double, const X &, [[maybe_unused]] const X & xf, const Eigen::Vector<double, 1> &)
+  auto value_and_jacobian(double t, const X & x0, const X & xf, const Eigen::Vector<double, 1> & q)
   {
-    assert(xf_des.isApprox(xf, 1e-4));
-    return Eigen::RowVector<double, 1 + 2 * Nx + 1>::Unit(1 + 2 * Nx);
+    using Row = Eigen::RowVector<double, 1 + 2 * Nx + 1>;
+    return std::make_tuple((*this)(t, x0, xf, q), Row::Unit(1 + 2 * Nx).eval());
   }
 
   std::reference_wrapper<const Eigen::SparseMatrix<double>>
@@ -139,7 +138,7 @@ struct MPCDyn
     return f(x, u);
   }
 
-  Eigen::Matrix<double, Nx, 1 + Nx + Nu> jacobian(const double t, const X & x, const U & u)
+  auto value_and_jacobian(const double t, const X & x, const U & u)
   {
     if constexpr (requires(F & fvar, T tvar) { fvar.set_time(tvar); }) { f.set_time(time_trait<T>::plus(t0, t)); }
 
@@ -147,7 +146,7 @@ struct MPCDyn
 
     Eigen::Matrix<double, Nx, 1 + Nx + Nu> ret;
     ret << Eigen::Vector<double, Nx>::Zero(), df;
-    return ret;
+    return std::make_tuple(fval, ret);
   }
 };
 
@@ -195,12 +194,9 @@ struct MPCIntegrand
     }
   }
 
-  Eigen::RowVector<double, 1 + Nx + Nu>
-  jacobian([[maybe_unused]] const double t_rel, [[maybe_unused]] const X & x, [[maybe_unused]] const U & u)
+  auto value_and_jacobian(double t, const X & x, const U & u)
   {
-    assert((*xdes)(t_rel).isApprox(x, 1e-4));
-    assert((*udes)(t_rel).isApprox(u, 1e-4));
-    return Eigen::RowVector<double, 1 + Nx + Nu>::Zero();
+    return std::make_tuple((*this)(t, x, u), Eigen::RowVector<double, 1 + Nx + Nu>::Zero().eval());
   }
 
   std::reference_wrapper<const Eigen::SparseMatrix<double>>
@@ -252,7 +248,7 @@ struct MPCCR
     return f(x, u);
   }
 
-  std::reference_wrapper<const Eigen::SparseMatrix<double>> jacobian(const double t, const X & x, const U & u)
+  auto value_and_jacobian(const double t, const X & x, const U & u)
   {
     if constexpr (requires(F & fvar, T tvar) { fvar.set_time(tvar); }) { f.set_time(time_trait<T>::plus(t0, t)); }
 
@@ -260,7 +256,7 @@ struct MPCCR
     block_write(jac, 0, 1, df);
 
     jac.makeCompressed();
-    return jac;
+    return std::make_tuple(fval, std::cref(jac));
   }
 };
 
@@ -290,14 +286,14 @@ struct MPCCE
     return rminus(x0, x0_fix);
   }
 
-  std::reference_wrapper<const Eigen::SparseMatrix<double>>
-  jacobian(const double, const X & x0, const X &, const Eigen::Vector<double, 1> &)
+  auto value_and_jacobian(const double, const X & x0, const X &, const Eigen::Vector<double, 1> &)
   {
-    dr_expinv_sparse<X>(dexpinv_tmp, rminus(x0, x0_fix));
+    const auto value = rminus(x0, x0_fix);
+    dr_expinv_sparse<X>(dexpinv_tmp, value);
 
     jac.middleCols(1, Nx) = dexpinv_tmp;
     jac.makeCompressed();
-    return jac;
+    return std::make_tuple(value, std::cref(jac));
   }
 };
 

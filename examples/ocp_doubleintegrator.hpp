@@ -21,11 +21,11 @@ struct DITheta
     return q.x();
   }
 
-  Eigen::SparseMatrix<double> jacobian(double, const X<double> &, const X<double> &, const Vec<double, 1> &) const
+  auto value_and_jacobian(double t, const X<double> & x0, const X<double> & xf, const Vec<double, 1> & q) const
   {
     Eigen::SparseMatrix<double> ret(1, 6);
     ret.coeffRef(0, 5) = 1;
-    return ret;
+    return std::make_tuple((*this)(t, x0, xf, q), std::move(ret));
   }
 
   Eigen::SparseMatrix<double> hessian(double, const X<double> &, const X<double> &, const Vec<double, 1> &) const
@@ -43,12 +43,12 @@ struct DIDyn
     return {x.y(), u.x()};
   }
 
-  Eigen::SparseMatrix<double> jacobian(double, const X<double> &, const U<double> &) const
+  auto value_and_jacobian(double t, const X<double> & x, const U<double> & u) const
   {
     Eigen::SparseMatrix<double> ret(2, 4);
     ret.coeffRef(0, 2) = 1;
     ret.coeffRef(1, 3) = 1;
-    return ret;
+    return std::make_tuple((*this)(t, x, u), std::move(ret));
   }
 
   Eigen::SparseMatrix<double> hessian(double, const X<double> &, const U<double> &) const
@@ -66,13 +66,13 @@ struct DIIntegral
     return Vec<T, 1>{x.squaredNorm() + u.squaredNorm()};
   }
 
-  Eigen::SparseMatrix<double> jacobian(double, const X<double> & x, const U<double> & u) const
+  auto value_and_jacobian(double t, const X<double> & x, const U<double> & u) const
   {
     Eigen::SparseMatrix<double> ret(1, 4);
     ret.coeffRef(0, 1) = 2 * x.x();
     ret.coeffRef(0, 2) = 2 * x.y();
     ret.coeffRef(0, 3) = 2 * u.x();
-    return ret;
+    return std::make_tuple((*this)(t, x, u), std::move(ret));
   }
 
   Eigen::SparseMatrix<double> hessian(double, const X<double> &, const U<double> &) const
@@ -93,12 +93,12 @@ struct DICr
     return Vec<T, 2>{x.y(), u.x()};
   }
 
-  Eigen::SparseMatrix<double> jacobian(double, const X<double> &, const U<double> &) const
+  auto value_and_jacobian(double t, const X<double> & x, const U<double> & u) const
   {
     Eigen::SparseMatrix<double> ret(2, 4);
     ret.coeffRef(0, 2) = 1;
     ret.coeffRef(1, 3) = 1;
-    return ret;
+    return std::make_tuple((*this)(t, x, u), std::move(ret));
   }
 
   Eigen::SparseMatrix<double> hessian(double, const X<double> &, const U<double> &) const
@@ -118,7 +118,7 @@ struct DICe
     return ret;
   }
 
-  Eigen::SparseMatrix<double> jacobian(double, const X<double> &, const X<double> &, const Vec<double, 1> &) const
+  auto value_and_jacobian(double t, const X<double> & x0, const X<double> & xf, const Vec<double, 1> & q) const
   {
     Eigen::SparseMatrix<double> ret(5, 6);
     ret.coeffRef(0, 0) = 1;
@@ -126,7 +126,7 @@ struct DICe
     ret.coeffRef(2, 2) = 1;
     ret.coeffRef(3, 3) = 1;
     ret.coeffRef(4, 4) = 1;
-    return ret;
+    return std::make_tuple((*this)(t, x0, xf, q), std::move(ret));
   }
 
   Eigen::SparseMatrix<double> hessian(double, const X<double> &, const X<double> &, const Vec<double, 1> &) const

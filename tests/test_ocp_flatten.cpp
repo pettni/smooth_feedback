@@ -52,6 +52,13 @@ TEST(OcpFlatten, Basic)
 
   // test twice to catch allocation/compression issues (first call allocates)
   auto ocp_flat  = smooth::feedback::flatten_ocp(ocp_test, xl, ul);
+  const double t = 0.5;
+  const Eigen::Vector3d e(0.1, -0.2, 0.3);
+  const Eigen::Vector2d v(0.2, -0.1);
+  const auto [value, J] = smooth::diff::dr<1>(ocp_flat.f, smooth::wrt(t, e, v));
+  static_assert(std::is_same_v<decltype(J), const Eigen::SparseMatrix<double> &>);
+  EXPECT_TRUE(value.isApprox(ocp_flat.f(t, e, v), 1e-12));
+
   const auto t2a = smooth::feedback::test_ocp_derivatives<DT>(ocp_flat, 5);
   ASSERT_TRUE(t2a);
 
