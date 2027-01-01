@@ -35,7 +35,7 @@ in which case these algorithms are expected to work very well. Linearization is 
 The dynamical system
 
 $$
-\Sigma: \left\{
+\Sigma: \left\lbrace
 \begin{aligned}
 \mathrm{d}^r \mathbf{x}_t &= v(t), & \mathbf{x}(t) &\in \mathrm{SE}(2), & v &\in \mathbb{R}^3, \\
 \frac{\mathrm{d}v}{\mathrm{d}t} &= Av + Bu, & u &\in \mathbb{R}^2
