@@ -152,6 +152,16 @@ struct OCPSolution
   std::function<Eigen::Vector<double, Ncr>(double)> lambda_cr{};
 };
 
+namespace detail {
+
+template<class F, class... Args>
+concept HasJacobian = requires(F & f, Args &... args) { f.value_and_jacobian(args...); };
+
+template<class F, class... Args>
+concept HasHessian = HasJacobian<F, Args...> && requires(F & f, Args &... args) { f.hessian(args...); };
+
+}  // namespace detail
+
 /**
  * @brief Test analytic derivatives for an OCP problem.
  *
@@ -171,26 +181,26 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
   using U = typename OCP::U;
   using Q = Eigen::Vector<double, OCP::Nq>;
 
-  if (!diff::detail::diffable_order1<decltype(ocp.theta), std::tuple<double, X, X, Q>>) {
+  if (!detail::HasJacobian<decltype(ocp.theta), double, X, X, Q>) {
     std::cout << "no jacobian for theta\n";
   }
-  if (!diff::detail::diffable_order2<decltype(ocp.theta), std::tuple<double, X, X, Q>>) {
+  if (!detail::HasHessian<decltype(ocp.theta), double, X, X, Q>) {
     std::cout << "no hessian for theta\n";
   }
-  if (!diff::detail::diffable_order1<decltype(ocp.f), std::tuple<double, X, U>>) { std::cout << "no jacobian for f\n"; }
-  if (!diff::detail::diffable_order2<decltype(ocp.f), std::tuple<double, X, U>>) { std::cout << "no hessian for f\n"; }
-  if (!diff::detail::diffable_order1<decltype(ocp.g), std::tuple<double, X, U>>) { std::cout << "no jacobian for g\n"; }
-  if (!diff::detail::diffable_order2<decltype(ocp.g), std::tuple<double, X, U>>) { std::cout << "no hessian for g\n"; }
-  if (!diff::detail::diffable_order1<decltype(ocp.cr), std::tuple<double, X, U>>) {
+  if (!detail::HasJacobian<decltype(ocp.f), double, X, U>) { std::cout << "no jacobian for f\n"; }
+  if (!detail::HasHessian<decltype(ocp.f), double, X, U>) { std::cout << "no hessian for f\n"; }
+  if (!detail::HasJacobian<decltype(ocp.g), double, X, U>) { std::cout << "no jacobian for g\n"; }
+  if (!detail::HasHessian<decltype(ocp.g), double, X, U>) { std::cout << "no hessian for g\n"; }
+  if (!detail::HasJacobian<decltype(ocp.cr), double, X, U>) {
     std::cout << "no jacobian for cr\n";
   }
-  if (!diff::detail::diffable_order2<decltype(ocp.cr), std::tuple<double, X, U>>) {
+  if (!detail::HasHessian<decltype(ocp.cr), double, X, U>) {
     std::cout << "no hessian for cr\n";
   }
-  if (!diff::detail::diffable_order1<decltype(ocp.ce), std::tuple<double, X, X, Q>>) {
+  if (!detail::HasJacobian<decltype(ocp.ce), double, X, X, Q>) {
     std::cout << "no jacobian for ce\n";
   }
-  if (!diff::detail::diffable_order2<decltype(ocp.ce), std::tuple<double, X, X, Q>>) {
+  if (!detail::HasHessian<decltype(ocp.ce), double, X, X, Q>) {
     std::cout << "no hessian for ce\n";
   }
 
@@ -220,7 +230,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
     const U u                              = Random<U>();
 
     // theta
-    if constexpr (diff::detail::diffable_order1<decltype(ocp.theta), std::tuple<double, X, X, Q>>) {
+    if constexpr (detail::HasJacobian<decltype(ocp.theta), double, X, X, Q>) {
       const auto [f_def, df_def] = diff::dr<1, diff::Type::Analytic>(ocp.theta, wrt(tf, x0, xf, q));
       const auto [f_num, df_num] = diff::dr<1, DT>(ocp.theta, wrt(tf, x0, xf, q));
 
@@ -231,7 +241,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
         success = false;
       };
     }
-    if constexpr (diff::detail::diffable_order2<decltype(ocp.theta), std::tuple<double, X, X, Q>>) {
+    if constexpr (detail::HasHessian<decltype(ocp.theta), double, X, X, Q>) {
       const auto [f_def, df_def, d2f_def] = diff::dr<2, diff::Type::Analytic>(ocp.theta, wrt(tf, x0, xf, q));
       const auto [f_num, df_num, d2f_num] = diff::dr<2, DT>(ocp.theta, wrt(tf, x0, xf, q));
 
@@ -244,7 +254,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
     }
 
     // end constraints
-    if constexpr (diff::detail::diffable_order1<decltype(ocp.ce), std::tuple<double, X, X, Q>>) {
+    if constexpr (detail::HasJacobian<decltype(ocp.ce), double, X, X, Q>) {
       const auto [f_def, df_def] = diff::dr<1, diff::Type::Analytic>(ocp.ce, wrt(tf, x0, xf, q));
       const auto [f_num, df_num] = diff::dr<1, DT>(ocp.ce, wrt(tf, x0, xf, q));
 
@@ -255,7 +265,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
         success = false;
       };
     }
-    if constexpr (diff::detail::diffable_order2<decltype(ocp.ce), std::tuple<double, X, X, Q>>) {
+    if constexpr (detail::HasHessian<decltype(ocp.ce), double, X, X, Q>) {
       const auto [f_def, df_def, d2f_def] = diff::dr<2, diff::Type::Analytic>(ocp.ce, wrt(tf, x0, xf, q));
       const auto [f_num, df_num, d2f_num] = diff::dr<2, DT>(ocp.ce, wrt(tf, x0, xf, q));
 
@@ -268,7 +278,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
     }
 
     // dynamics
-    if constexpr (diff::detail::diffable_order1<decltype(ocp.f), std::tuple<double, X, U>>) {
+    if constexpr (detail::HasJacobian<decltype(ocp.f), double, X, U>) {
       const auto [f_def, df_def] = diff::dr<1, diff::Type::Analytic>(ocp.f, wrt(t, x, u));
       const auto [f_num, df_num] = diff::dr<1, DT>(ocp.f, wrt(t, x, u));
       if (!cmp(df_def, df_num)) {
@@ -278,7 +288,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
         success = false;
       };
     }
-    if constexpr (diff::detail::diffable_order2<decltype(ocp.f), std::tuple<double, X, U>>) {
+    if constexpr (detail::HasHessian<decltype(ocp.f), double, X, U>) {
       const auto [f_def, df_def, d2f_def] = diff::dr<2, diff::Type::Analytic>(ocp.f, wrt(t, x, u));
       const auto [f_num, df_num, d2f_num] = diff::dr<2, DT>(ocp.f, wrt(t, x, u));
       if (!cmp(d2f_def, d2f_num)) {
@@ -290,7 +300,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
     }
 
     // integrand
-    if constexpr (diff::detail::diffable_order1<decltype(ocp.g), std::tuple<double, X, U>>) {
+    if constexpr (detail::HasJacobian<decltype(ocp.g), double, X, U>) {
       const auto [f_def, df_def] = diff::dr<1, diff::Type::Analytic>(ocp.g, wrt(t, x, u));
       const auto [f_num, df_num] = diff::dr<1, DT>(ocp.g, wrt(t, x, u));
       if (!cmp(df_def, df_num)) {
@@ -300,7 +310,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
         success = false;
       };
     }
-    if constexpr (diff::detail::diffable_order2<decltype(ocp.g), std::tuple<double, X, U>>) {
+    if constexpr (detail::HasHessian<decltype(ocp.g), double, X, U>) {
       const auto [f_def, df_def, d2f_def] = diff::dr<2, diff::Type::Analytic>(ocp.g, wrt(t, x, u));
       const auto [f_num, df_num, d2f_num] = diff::dr<2, DT>(ocp.g, wrt(t, x, u));
       if (!cmp(d2f_def, d2f_num)) {
@@ -312,7 +322,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
     }
 
     // running constraints
-    if constexpr (diff::detail::diffable_order1<decltype(ocp.cr), std::tuple<double, X, U>>) {
+    if constexpr (detail::HasJacobian<decltype(ocp.cr), double, X, U>) {
       const auto [f_def, df_def] = diff::dr<1, diff::Type::Analytic>(ocp.cr, wrt(t, x, u));
       const auto [f_num, df_num] = diff::dr<1, DT>(ocp.cr, wrt(t, x, u));
       if (!cmp(df_def, df_num)) {
@@ -322,7 +332,7 @@ bool test_ocp_derivatives(OCPType auto & ocp, uint32_t num_trials = 1, double ep
         success = false;
       };
     }
-    if constexpr (diff::detail::diffable_order2<decltype(ocp.cr), std::tuple<double, X, U>>) {
+    if constexpr (detail::HasHessian<decltype(ocp.cr), double, X, U>) {
       const auto [f_def, df_def, d2f_def] = diff::dr<2, diff::Type::Analytic>(ocp.cr, wrt(t, x, u));
       const auto [f_num, df_num, d2f_num] = diff::dr<2, DT>(ocp.cr, wrt(t, x, u));
       if (!cmp(d2f_def, d2f_num)) {

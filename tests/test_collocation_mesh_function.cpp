@@ -101,7 +101,7 @@ struct Functor
     };
   }
 
-  const SparseMatrix<double> & jacobian(double t, const Vector3d & x, const Vector2d & u)
+  auto value_and_jacobian(double t, const Vector3d & x, const Vector2d & u)
   {
     jac.coeffRef(0, 0) = x.x() * x.x() * u.y();  // df0 / dt
     jac.coeffRef(0, 1) = t * 2 * x.x() * u.y();  // df0 / dx0
@@ -115,7 +115,7 @@ struct Functor
 
     assert(jac.isCompressed());
 
-    return jac;
+    return std::make_tuple((*this)(t, x, u), std::cref(jac));
   }
 
   const SparseMatrix<double> & hessian(double t, const Vector3d & x, const Vector2d & u)
@@ -196,7 +196,7 @@ TEST_F(MeshFunction_Random, TestTheTest)
   const Eigen::Vector<double, nx> x = Eigen::Vector<double, nx>::Random();
   const Eigen::Vector<double, nu> u = Eigen::Vector<double, nu>::Random();
 
-  const auto [fn, dfn, d2fn] = smooth::diff::dr<2>(f, smooth::wrt(t, x, u));
+  const auto [fn, dfn, d2fn] = smooth::diff::dr<2, smooth::diff::Type::Numerical>(f, smooth::wrt(t, x, u));
   const auto [fa, dfa, d2fa] = smooth::diff::dr<2, smooth::diff::Type::Analytic>(f, smooth::wrt(t, x, u));
 
   ASSERT_TRUE(fn.isApprox(fa));

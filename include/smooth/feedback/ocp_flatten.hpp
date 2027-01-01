@@ -177,8 +177,7 @@ public:
   }
 
   // First derivative
-  std::reference_wrapper<const Eigen::SparseMatrix<double>>
-  jacobian(double t, const E & e, const V & v) requires(diff::detail::diffable_order1<F, std::tuple<double, X, U>>)
+  auto value_and_jacobian(double t, const E & e, const V & v) requires(detail::HasJacobian<F, double, X, U>)
   {
     const double tdbl          = static_cast<double>(t);
     const auto [xlval, dxlval] = diff::dr<1>(xl, wrt(tdbl));
@@ -191,8 +190,7 @@ public:
     update_joplus(e, v, dxlval, dulval);
 
     // value and derivative of f
-    const auto fval = f(t, x, u);
-    const auto & Jf = f.jacobian(t, x, u);
+    const auto & [fval, Jf] = f.value_and_jacobian(t, x, u);
 
     // Want to differentiate  drexpinv * (f o plus - dxl) + ad dxl
 
@@ -212,22 +210,22 @@ public:
     }
 
     J_.makeCompressed();
-    return J_;
+    const E value = dexpinv_e_ * (fval - dxlval) + ad<X>(e) * dxlval;
+    return std::make_tuple(value, std::cref(J_));
   }
 
   // Second derivative
   //    \sum Bn (-1)^n / n! d2r (ad_a^n f)_aa - \sum Bn / n! d2r(ad_a^n dxl)_aa
   std::reference_wrapper<const Eigen::SparseMatrix<double>>
-  hessian(double t, const E & e, const V & v) requires(diff::detail::diffable_order1<F, std::tuple<double, X, U>> &&
-                                                         diff::detail::diffable_order2<F, std::tuple<double, X, U>>)
+  hessian(double t, const E & e, const V & v) requires(detail::HasHessian<F, double, X, U>)
   {
     const double tdbl          = static_cast<double>(t);
     const auto [xlval, dxlval] = diff::dr<1>(xl, wrt(tdbl));
     const auto [ulval, dulval] = diff::dr<1>(ul, wrt(tdbl));
 
     const auto x    = rplus(xlval, e);
-    const auto u    = rplus(ul(t), v);
-    const auto & Jf = f.jacobian(t, x, u);  // nx x (1 + nx + nu)
+    const auto u    = rplus(ulval, v);
+    const auto & [fval, Jf] = f.value_and_jacobian(t, x, u);
     const auto & Hf = f.hessian(t, x, u);   // (1 + nx + nu) x (nx * (1 + nx + nu))
 
     ad_sparse<X>(ad_e_, e);
@@ -235,7 +233,7 @@ public:
     update_hoplus(e, v, dxlval, dulval);
 
     double coef   = 1;                    // hold (-1)^i / i!
-    Tangent<X> vi = f(t, x, u) - dxlval;  // (ad_a)^i * (f - dxl)
+    Tangent<X> vi = fval - dxlval;  // (ad_a)^i * (f - dxl)
     ji_           = Jf * Joplus_;         // dr (vi)_{t, e, v}
     set_zero(hi_);
     d2r_fog(hi_, Jf, Hf, Joplus_, Hoplus_);  // d2r (vi)_{t, e, v}
@@ -355,29 +353,27 @@ public:
     return f.template operator()<T>(t, rplus(xl(t), e), rplus(ul(t), v));
   }
 
-  std::reference_wrapper<const Eigen::SparseMatrix<double>>
-  jacobian(double t, const E & e, const V & v) requires(diff::detail::diffable_order1<F, std::tuple<double, X, U>>)
+  auto value_and_jacobian(double t, const E & e, const V & v) requires(detail::HasJacobian<F, double, X, U>)
   {
     const auto & [xlval, dxlval] = diff::dr<1>(xl, wrt(t));
     const auto & [ulval, dulval] = diff::dr<1>(ul, wrt(t));
-    const auto & Jf              = f.jacobian(t, rplus(xlval, e), rplus(ulval, v));
+    const auto & [fval, Jf] = f.value_and_jacobian(t, rplus(xlval, e), rplus(ulval, v));
 
     update_joplus(e, v, dxlval, dulval);
 
     J_ = Jf * Joplus_;
     J_.makeCompressed();
-    return J_;
+    return std::make_tuple(fval, std::cref(J_));
   }
 
   std::reference_wrapper<const Eigen::SparseMatrix<double>>
-  hessian(double t, const E & e, const V & v) requires(diff::detail::diffable_order1<F, std::tuple<double, X, U>> &&
-                                                         diff::detail::diffable_order2<F, std::tuple<double, X, U>>)
+  hessian(double t, const E & e, const V & v) requires(detail::HasHessian<F, double, X, U>)
   {
     const auto & [xlval, dxlval] = diff::dr<1>(xl, wrt(t));
     const auto & [ulval, dulval] = diff::dr<1>(ul, wrt(t));
     const auto x                 = rplus(xlval, e);
     const auto u                 = rplus(ulval, v);
-    const auto & Jf              = f.jacobian(t, x, u);
+    const auto & [fval, Jf] = f.value_and_jacobian(t, x, u);
     const auto & Hf              = f.hessian(t, x, u);
 
     update_joplus(e, v, dxlval, dulval);
@@ -458,29 +454,27 @@ public:
     return f.template operator()<T>(tf, rplus(xl(T(0.)), e0), rplus(xl(tf), ef), q);
   }
 
-  std::reference_wrapper<const Eigen::SparseMatrix<double>>
-  jacobian(double tf, const E & e0, const E & ef, const Q & q) requires(
-    diff::detail::diffable_order1<F, std::tuple<double, X, X, Q>>)
+  auto value_and_jacobian(double tf, const E & e0, const E & ef, const Q & q) requires(
+    detail::HasJacobian<F, double, X, X, Q>)
   {
     const auto & [xlfval, dxlfval] = diff::dr<1>(xl, wrt(tf));
-    const auto & Jf                = f.jacobian(tf, rplus(xl(0.), e0), rplus(xlfval, ef), q);
+    const auto & [fval, Jf] = f.value_and_jacobian(tf, rplus(xl(0.), e0), rplus(xlfval, ef), q);
 
     update_joplus(e0, ef, dxlfval);
 
     J_ = Jf * Joplus_;
     J_.makeCompressed();
-    return J_;
+    return std::make_tuple(fval, std::cref(J_));
   }
 
   std::reference_wrapper<const Eigen::SparseMatrix<double>>
   hessian(double tf, const E & e0, const E & ef, const Q & q) requires(
-    diff::detail::diffable_order1<F, std::tuple<double, X, X, Q>> &&
-      diff::detail::diffable_order2<F, std::tuple<double, X, X, Q>>)
+    detail::HasHessian<F, double, X, X, Q>)
   {
     const auto & [xlfval, dxlfval] = diff::dr<1>(xl, wrt(tf));
     const auto x0                  = rplus(xl(0.), e0);
     const auto xf                  = rplus(xlfval, ef);
-    const auto & Jf                = f.jacobian(tf, x0, xf, q);  // Nouts x Nx
+    const auto & [fval, Jf] = f.value_and_jacobian(tf, x0, xf, q);
     const auto & Hf                = f.hessian(tf, x0, xf, q);   // Nx x (Nouts * Nx)
 
     update_joplus(e0, ef, dxlfval);

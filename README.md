@@ -12,6 +12,11 @@ Tool collection for control and estimation on Lie groups leveraging the [smooth]
 * [Documentation][doc-link]
 
 
+Analytic objectives require [smooth with joint value and Jacobian evaluation](https://github.com/pettni/smooth/pull/78).
+Replace `jacobian(args...)` with `value_and_jacobian(args...)` returning
+`std::make_tuple(value, J)`. Keep `operator()` for value-only calls and `hessian()` for second derivatives.
+See [the double integrator](examples/ocp_doubleintegrator.hpp) for a complete example.
+
 ## Control on Lie groups
 
 These controllers are implemented for systems with dynamics on the form
