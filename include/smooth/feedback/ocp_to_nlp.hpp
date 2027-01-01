@@ -269,7 +269,7 @@ public:
     mesh_eval<0>(cr_out0_, mesh_, ocp_.cr, t0, tf, X.colwise(), U.colwise(), true);
 
     g_.segment(dcon_B, dcon_L)   = w_scaling_ * dyn_out0_.F;
-    g_.segment(qcon_B, qcon_L)   = w_scaling_ * (int_out0_.F - q);
+    g_.segment<Nq>(qcon_B)       = w_scaling_ * (int_out0_.F.template head<Nq>() - q);
     g_.segment(crcon_B, crcon_L) = w_scaling_ * cr_out0_.F;
     g_.segment(cecon_B, cecon_L) = ocp_.ce(tf, x0, xf, q);
 
