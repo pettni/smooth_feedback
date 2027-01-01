@@ -257,7 +257,7 @@ auto sol = smooth::feedback::solve_qp(qp, prm);
 [doc-link]: https://pettni.github.io/smooth_feedback/
 [ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/smooth_feedback/build_and_test.yml?branch=master&label=CI&style=flat-square
 [ci-link]: https://github.com/pettni/smooth_feedback/actions/workflows/build_and_test.yml
-[cov-shield]: https://img.shields.io/codecov/c/gh/pettni/smooth_feedback/master?style=flat-square
-[cov-link]: https://codecov.io/gh/pettni/smooth_feedback
+[cov-shield]: https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fpettni%2Fsmooth_feedback%2Fcoverage%2Fcoverage.json&style=flat-square
+[cov-link]: https://github.com/pettni/smooth_feedback/actions/workflows/build_and_test.yml?query=branch%3Amaster
 [license-shield]: https://img.shields.io/github/license/pettni/smooth_feedback?style=flat-square
 [license-link]: https://github.com/pettni/smooth_feedback/blob/master/LICENSE
