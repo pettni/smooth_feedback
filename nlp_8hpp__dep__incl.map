@@ -1,5 +1,7 @@
 <map id="include/smooth/feedback/nlp.hpp" name="include/smooth/feedback/nlp.hpp">
-<area shape="rect" id="node1" title="Nonlinear program definition." alt="" coords="100,5,267,47"/>
-<area shape="rect" id="node2" href="$ipopt_8hpp.html" title="Solve nonlinear programs with Ipopt." alt="" coords="5,95,172,136"/>
-<area shape="rect" id="node3" href="$ocp__to__nlp_8hpp.html" title="Formulate optimal control problem as a nonlinear program." alt="" coords="196,95,363,136"/>
+<area shape="rect" id="Node000001" title="Nonlinear program definition." alt="" coords="109,5,295,50"/>
+<area shape="rect" id="Node000002" href="$ipopt_8hpp.html" title="Solve nonlinear programs with Ipopt." alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,59,124,100,121,95,163,61"/>
+<area shape="rect" id="Node000003" href="$ocp__to__nlp_8hpp.html" title="Formulate optimal control problem as a nonlinear program." alt="" coords="215,98,400,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,58,285,98,280,97,238,63"/>
 </map>

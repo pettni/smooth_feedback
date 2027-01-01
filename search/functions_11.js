@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['_7empc_287',['~MPC',['../classsmooth_1_1feedback_1_1MPC.html#a28d8c2d7111795cc0fe9de527753af97',1,'smooth::feedback::MPC']]],
-  ['_7eqpsolver_288',['~QPSolver',['../classsmooth_1_1feedback_1_1QPSolver.html#aa2e9d09704009eab6c24e1e3f22ece3f',1,'smooth::feedback::QPSolver']]]
+  ['unflatten_5focpsol_0',['unflatten_ocpsol',['../ocp__flatten_8hpp.html#a230a812340c338386f336e153191673e',1,'smooth::feedback']]],
+  ['update_1',['update',['../classsmooth_1_1feedback_1_1EKF.html#a57a23546447c59ae8dbfc4cacf23636e',1,'smooth::feedback::EKF']]]
 ];

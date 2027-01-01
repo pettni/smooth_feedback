@@ -1,8 +1,15 @@
 <map id="include/smooth/feedback/collocation/mesh.hpp" name="include/smooth/feedback/collocation/mesh.hpp">
-<area shape="rect" id="node1" title="Refinable Legendre&#45;Gauss&#45;Radau mesh of time interval [0, 1]." alt="" coords="199,5,365,47"/>
-<area shape="rect" id="node2" href="$dyn__error_8hpp.html" title="Collocation dynamics constraints." alt="" coords="5,95,175,136"/>
-<area shape="rect" id="node3" href="$mesh__function_8hpp.html" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="251,95,452,136"/>
-<area shape="rect" id="node4" href="$ocp__to__nlp_8hpp.html" title="Formulate optimal control problem as a nonlinear program." alt="" coords="172,184,339,225"/>
-<area shape="rect" id="node5" href="$ocp__to__qp_8hpp.html" title="Formulate optimal control problem as a quadratic program." alt="" coords="384,184,551,225"/>
-<area shape="rect" id="node6" href="$mpc_8hpp_source.html" title=" " alt="" coords="384,273,551,315"/>
+<area shape="rect" id="Node000001" title="Refinable Legendre&#45;Gauss&#45;Radau mesh of time interval [0, 1]." alt="" coords="214,5,399,50"/>
+<area shape="rect" id="Node000002" href="$dyn__error_8hpp.html" title="Collocation dynamics constraints." alt="" coords="5,98,195,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,59,151,100,148,95,245,55"/>
+<area shape="rect" id="Node000003" href="$mesh__function_8hpp.html" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="269,98,494,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="334,59,366,98,361,98,333,64"/>
+<area shape="rect" id="Node000004" href="$ocp__to__nlp_8hpp.html" title="Formulate optimal control problem as a nonlinear program." alt="" coords="162,191,347,235"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="279,60,260,99,252,147,254,191,249,189,247,147,255,97,275,64"/>
+<area shape="rect" id="Node000005" href="$ocp__to__qp_8hpp.html" title="Formulate optimal control problem as a quadratic program." alt="" coords="415,191,601,235"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="414,39,466,60,489,76,508,97,518,119,522,145,516,192,512,189,517,145,513,121,503,99,485,80,464,65,414,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="341,150,286,192,283,188,337,153"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="424,149,480,190,475,190,423,154"/>
+<area shape="rect" id="Node000006" href="$mpc_8hpp_source.html" title=" " alt="" coords="415,283,601,328"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="510,249,510,285,506,281,506,253"/>
 </map>

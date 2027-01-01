@@ -1,9 +1,15 @@
 <map id="include/smooth/feedback/ocp.hpp" name="include/smooth/feedback/ocp.hpp">
-<area shape="rect" id="node1" title="Optimal control problem definition." alt="" coords="197,5,363,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,102,77,129"/>
-<area shape="rect" id="node3" title=" " alt="" coords="101,102,187,129"/>
-<area shape="rect" id="node4" title=" " alt="" coords="211,95,349,136"/>
-<area shape="rect" id="node5" title=" " alt="" coords="374,102,485,129"/>
-<area shape="rect" id="node6" href="$traits_8hpp_source.html" title=" " alt="" coords="509,102,584,129"/>
-<area shape="rect" id="node7" title=" " alt="" coords="505,184,588,211"/>
+<area shape="rect" id="Node000001" title="Optimal control problem definition." alt="" coords="207,5,392,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,85,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,53,98,101,92,103,89,98,96,95,234,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="109,106,200,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,52,189,100,187,96,267,49"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="224,98,376,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="301,48,302,84,297,81,298,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="399,106,523,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="339,48,427,98,422,99,338,53"/>
+<area shape="rect" id="Node000006" href="$traits_8hpp_source.html" title=" " alt="" coords="547,106,631,134"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="379,48,535,95,544,101,539,100,534,101,379,53"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="543,191,635,218"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="591,133,591,177,587,174,587,137"/>
 </map>

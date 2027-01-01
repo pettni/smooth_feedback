@@ -1,5 +1,9 @@
 <map id="include/smooth/feedback/qp_solver.hpp" name="include/smooth/feedback/qp_solver.hpp">
-<area shape="rect" id="node1" title="Quadratic Program solver." alt="" coords="100,5,267,47"/>
-<area shape="rect" id="node2" href="$asif_8hpp_source.html" title=" " alt="" coords="5,95,172,136"/>
-<area shape="rect" id="node3" href="$osqp_8hpp.html" title="Solve quadratiac programs with OSQP." alt="" coords="196,95,363,136"/>
+<area shape="rect" id="Node000001" title="Quadratic Program solver." alt="" coords="215,5,400,50"/>
+<area shape="rect" id="Node000002" href="$asif_8hpp_source.html" title=" " alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,56,149,100,147,95,241,57"/>
+<area shape="rect" id="Node000003" href="$osqp_8hpp.html" title="Solve quadratiac programs with OSQP." alt="" coords="215,98,400,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="309,64,310,99,305,96,305,68"/>
+<area shape="rect" id="Node000004" href="$mpc_8hpp_source.html" title=" " alt="" coords="424,98,609,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="372,54,469,97,464,98,371,59"/>
 </map>

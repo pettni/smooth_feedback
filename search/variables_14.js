@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['warmstart_358',['warmstart',['../structsmooth_1_1feedback_1_1MPCParams.html#aac24fea108871e87d6789429fcfcb5cf',1,'smooth::feedback::MPCParams']]],
-  ['windup_5flimit_359',['windup_limit',['../structsmooth_1_1feedback_1_1PIDParams.html#a3b120cee267e78595ade8a784b3562a1',1,'smooth::feedback::PIDParams']]]
+  ['x_0',['x',['../structsmooth_1_1feedback_1_1NLPSolution.html#a8e8b36ed467f641772231a7c5de5a7a6',1,'smooth::feedback::NLPSolution::x'],['../structsmooth_1_1feedback_1_1OCPSolution.html#aa517d896cd7dcd4655387d7369ebe642',1,'smooth::feedback::OCPSolution::x']]],
+  ['x0_1',['x0',['../structsmooth_1_1feedback_1_1ASIFProblem.html#af02d7359596aa9460c552d702a789a27',1,'smooth::feedback::ASIFProblem']]]
 ];

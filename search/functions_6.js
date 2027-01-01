@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['ipoptnlp_261',['IpoptNLP',['../classsmooth_1_1feedback_1_1IpoptNLP.html#a02068cd65c3724ce8e0db73ed04c1767',1,'smooth::feedback::IpoptNLP::IpoptNLP(Problem &amp;&amp;nlp, bool use_hessian=false)'],['../classsmooth_1_1feedback_1_1IpoptNLP.html#a3187b6b6c1f326445b349ad00fff5c16',1,'smooth::feedback::IpoptNLP::IpoptNLP(const Problem &amp;nlp, bool use_hessian=false)']]]
+  ['get_5fbounds_5finfo_0',['get_bounds_info',['../classsmooth_1_1feedback_1_1IpoptNLP.html#ab24d8876df8d80e22754ccaec4ff5613',1,'smooth::feedback::IpoptNLP']]],
+  ['get_5fnlp_5finfo_1',['get_nlp_info',['../classsmooth_1_1feedback_1_1IpoptNLP.html#a2520826076f0f1a2c24d0e49ad117da7',1,'smooth::feedback::IpoptNLP']]],
+  ['get_5fstarting_5fpoint_2',['get_starting_point',['../classsmooth_1_1feedback_1_1IpoptNLP.html#a8dfeb027e2b88e4a21dd59aedb17df8b',1,'smooth::feedback::IpoptNLP']]]
 ];

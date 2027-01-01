@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['x_360',['x',['../structsmooth_1_1feedback_1_1NLPSolution.html#a8e8b36ed467f641772231a7c5de5a7a6',1,'smooth::feedback::NLPSolution::x()'],['../structsmooth_1_1feedback_1_1OCPSolution.html#aa517d896cd7dcd4655387d7369ebe642',1,'smooth::feedback::OCPSolution::x()']]]
+  ['zl_0',['zl',['../structsmooth_1_1feedback_1_1NLPSolution.html#a62360517d1c05ab55cf6718d5be7992c',1,'smooth::feedback::NLPSolution']]],
+  ['zu_1',['zu',['../structsmooth_1_1feedback_1_1NLPSolution.html#ae7be9aedf9e0bed6fbae52a761a588b8',1,'smooth::feedback::NLPSolution']]]
 ];

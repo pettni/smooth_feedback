@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['p_335',['P',['../structsmooth_1_1feedback_1_1QuadraticProgram.html#a0f23929c20ff8fd2c8ee6ca09b057e13',1,'smooth::feedback::QuadraticProgram::P()'],['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a8da2f569b867c08ee44ef5220e22b248',1,'smooth::feedback::QuadraticProgramSparse::P()']]],
-  ['polish_336',['polish',['../structsmooth_1_1feedback_1_1QPSolverParams.html#aa5a9bda5887e5eec02c9bdfdad3b1a7a',1,'smooth::feedback::QPSolverParams']]],
-  ['polish_5fiter_337',['polish_iter',['../structsmooth_1_1feedback_1_1QPSolverParams.html#aca78531f868b99ab481bcf3146b3ecfe',1,'smooth::feedback::QPSolverParams']]],
-  ['primal_338',['primal',['../structsmooth_1_1feedback_1_1QPSolution.html#a8d6fd927cdff30519dde786c1e220223',1,'smooth::feedback::QPSolution']]]
+  ['q_0',['Q',['../structsmooth_1_1feedback_1_1MPCWeights.html#a724e25e4cddff95d00df5c4b15d330b1',1,'smooth::feedback::MPCWeights::Q'],['../structsmooth_1_1feedback_1_1OCPSolution.html#ad3a63df7969b69b35d84a5da7fac171a',1,'smooth::feedback::OCPSolution::Q']]],
+  ['q_1',['q',['../structsmooth_1_1feedback_1_1QuadraticProgram.html#af9cfac2013f678eb683f2bf5fa8e5aee',1,'smooth::feedback::QuadraticProgram::q'],['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a7cff5c59c37d778e10785d29e7715989',1,'smooth::feedback::QuadraticProgramSparse::q']]],
+  ['qp_2',['qp',['../structsmooth_1_1feedback_1_1ASIFilterParams.html#a3307bb4c2dbd8faefaa35c6b4c0dab9d',1,'smooth::feedback::ASIFilterParams::qp'],['../structsmooth_1_1feedback_1_1MPCParams.html#a5fca7a42cfa6f39d314a0d3a6d207c99',1,'smooth::feedback::MPCParams::qp']]],
+  ['qtf_3',['Qtf',['../structsmooth_1_1feedback_1_1MPCWeights.html#a7aaa56ab380f25489316eeccd1522a3c',1,'smooth::feedback::MPCWeights']]]
 ];

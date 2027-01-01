@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['t_350',['T',['../structsmooth_1_1feedback_1_1ASIFilterParams.html#af2b8a4c5d58093b6293c51286c895dff',1,'smooth::feedback::ASIFilterParams']]],
-  ['t0_351',['t0',['../structsmooth_1_1feedback_1_1OCPSolution.html#a7d54f0b7a076ef5074b55aa689486971',1,'smooth::feedback::OCPSolution']]],
-  ['tf_352',['tf',['../structsmooth_1_1feedback_1_1MPCParams.html#a0821ab91502939532f45a14295b37a6e',1,'smooth::feedback::MPCParams::tf()'],['../structsmooth_1_1feedback_1_1OCPSolution.html#a6ed75e65081573e292e618c630f66011',1,'smooth::feedback::OCPSolution::tf()']]],
-  ['theta_353',['theta',['../structsmooth_1_1feedback_1_1OCP.html#a5bfd4ce7b7f2929684382a5220925c21',1,'smooth::feedback::OCP']]]
+  ['u_0',['u',['../structsmooth_1_1feedback_1_1ManifoldBounds.html#a1855edf64431d8de01d5374d44d8f293',1,'smooth::feedback::ManifoldBounds::u'],['../structsmooth_1_1feedback_1_1OCPSolution.html#aa9ed61c329dd74e9a8281af903c8b3d6',1,'smooth::feedback::OCPSolution::u'],['../structsmooth_1_1feedback_1_1QuadraticProgram.html#a6308cf45596d755de52b198990530fd9',1,'smooth::feedback::QuadraticProgram::u'],['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a590786eb3c3230068cffb62700276c6c',1,'smooth::feedback::QuadraticProgramSparse::u']]],
+  ['u_5fdes_1',['u_des',['../structsmooth_1_1feedback_1_1ASIFProblem.html#a4c76baabcce86cd2c15fb4ac4450d0d5',1,'smooth::feedback::ASIFProblem']]],
+  ['u_5fweight_2',['u_weight',['../structsmooth_1_1feedback_1_1ASIFilterParams.html#a824b02c8d5ea99358a61012ab48ee640',1,'smooth::feedback::ASIFilterParams']]],
+  ['ulim_3',['ulim',['../structsmooth_1_1feedback_1_1ASIFilterParams.html#a15bac77c7c99c5dd3a46ba4065cb9130',1,'smooth::feedback::ASIFilterParams::ulim'],['../structsmooth_1_1feedback_1_1ASIFProblem.html#a5368244e26e4225c3a6c28219b47c5d1',1,'smooth::feedback::ASIFProblem::ulim']]]
 ];

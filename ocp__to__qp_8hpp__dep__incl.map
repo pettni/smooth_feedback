@@ -1,4 +1,5 @@
 <map id="include/smooth/feedback/ocp_to_qp.hpp" name="include/smooth/feedback/ocp_to_qp.hpp">
-<area shape="rect" id="node1" title="Formulate optimal control problem as a quadratic program." alt="" coords="5,5,172,47"/>
-<area shape="rect" id="node2" href="$mpc_8hpp_source.html" title=" " alt="" coords="5,95,172,136"/>
+<area shape="rect" id="Node000001" title="Formulate optimal control problem as a quadratic program." alt="" coords="5,5,191,50"/>
+<area shape="rect" id="Node000002" href="$mpc_8hpp_source.html" title=" " alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,64,101,99,95,97,96,68"/>
 </map>

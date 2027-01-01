@@ -1,9 +1,17 @@
 <map id="include/smooth/feedback/qp.hpp" name="include/smooth/feedback/qp.hpp">
-<area shape="rect" id="node1" title="Quadratic Program definition." alt="" coords="196,5,363,47"/>
-<area shape="rect" id="node2" href="$asif__func_8hpp.html" title="Functions for active Set Invariance (ASI) filtering on Lie groups." alt="" coords="196,95,363,136"/>
-<area shape="rect" id="node4" href="$ocp__to__qp_8hpp.html" title="Formulate optimal control problem as a quadratic program." alt="" coords="5,95,172,136"/>
-<area shape="rect" id="node6" href="$qp__solver_8hpp.html" title="Quadratic Program solver." alt="" coords="387,95,553,136"/>
-<area shape="rect" id="node3" href="$asif_8hpp_source.html" title=" " alt="" coords="196,184,363,225"/>
-<area shape="rect" id="node5" href="$mpc_8hpp_source.html" title=" " alt="" coords="5,184,172,225"/>
-<area shape="rect" id="node7" href="$osqp_8hpp.html" title="Solve quadratiac programs with OSQP." alt="" coords="387,184,553,225"/>
+<area shape="rect" id="Node000001" title="Quadratic Program definition." alt="" coords="215,5,400,50"/>
+<area shape="rect" id="Node000002" href="$asif__func_8hpp.html" title="Functions for active Set Invariance (ASI) filtering on Lie groups." alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,58,149,100,147,95,245,55"/>
+<area shape="rect" id="Node000004" href="$ocp__to__qp_8hpp.html" title="Formulate optimal control problem as a quadratic program." alt="" coords="424,98,609,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="372,54,469,97,464,98,371,59"/>
+<area shape="rect" id="Node000006" href="$qp__solver_8hpp.html" title="Quadratic Program solver." alt="" coords="215,98,400,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="309,63,310,99,305,97,306,68"/>
+<area shape="rect" id="Node000003" href="$asif_8hpp_source.html" title=" " alt="" coords="5,191,191,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="100,156,101,191,95,190,96,160"/>
+<area shape="rect" id="Node000005" href="$mpc_8hpp_source.html" title=" " alt="" coords="424,191,609,235"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="519,156,519,192,515,189,515,160"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="246,149,149,193,147,188,241,150"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="372,147,469,190,464,190,371,152"/>
+<area shape="rect" id="Node000007" href="$osqp_8hpp.html" title="Solve quadratiac programs with OSQP." alt="" coords="215,191,400,235"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="309,156,310,192,305,189,305,160"/>
 </map>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['x_365',['X',['../structsmooth_1_1feedback_1_1OCP.html#a5a4bf845d86467394071fd7094802c42',1,'smooth::feedback::OCP::X()'],['../structsmooth_1_1feedback_1_1OCPSolution.html#a303ed745d326ccace518e91dca4990fd',1,'smooth::feedback::OCPSolution::X()']]]
+  ['trajectoryreturnt_0',['TrajectoryReturnT',['../classsmooth_1_1feedback_1_1PID.html#a40e54fcc79db954501ab9754c5dfa695',1,'smooth::feedback::PID']]]
 ];

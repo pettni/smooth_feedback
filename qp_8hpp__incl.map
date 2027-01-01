@@ -1,5 +1,7 @@
 <map id="include/smooth/feedback/qp.hpp" name="include/smooth/feedback/qp.hpp">
-<area shape="rect" id="node1" title="Quadratic Program definition." alt="" coords="29,5,196,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,100,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="125,95,223,121"/>
+<area shape="rect" id="Node000001" title="Quadratic Program definition." alt="" coords="28,5,213,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,108,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,49,78,87,74,84,101,52"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="132,98,237,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="138,48,167,85,162,85,136,53"/>
 </map>

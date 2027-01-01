@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['qpsol_5fto_5focpsol_274',['qpsol_to_ocpsol',['../ocp__to__qp_8hpp.html#a7e907e31a7faca2612afc5aab873b2fb',1,'smooth::feedback']]],
-  ['qpsolver_275',['QPSolver',['../classsmooth_1_1feedback_1_1QPSolver.html#a239f60d449635dc426309d0659896ee2',1,'smooth::feedback::QPSolver::QPSolver(const QPSolverParams &amp;prm={})'],['../classsmooth_1_1feedback_1_1QPSolver.html#ae7be1e7ced87d6a0558a34eb9ef839e7',1,'smooth::feedback::QPSolver::QPSolver(const Pbm &amp;pbm, const QPSolverParams &amp;prm={})'],['../classsmooth_1_1feedback_1_1QPSolver.html#a57b3ef3918f650beaff51402f8e4613f',1,'smooth::feedback::QPSolver::QPSolver(const QPSolver &amp;)=default'],['../classsmooth_1_1feedback_1_1QPSolver.html#ae19737d204ef6ae2c58a7d8c1e06f70a',1,'smooth::feedback::QPSolver::QPSolver(QPSolver &amp;&amp;) noexcept=default']]]
+  ['pid_0',['PID',['../classsmooth_1_1feedback_1_1PID.html#aa5de7b5c7935a2b6db8add2d00a47998',1,'smooth::feedback::PID::PID(const PIDParams &amp;prm=PIDParams{}) noexcept'],['../classsmooth_1_1feedback_1_1PID.html#ad36e4bccc9ad61d5050495a893f66500',1,'smooth::feedback::PID::PID(const PID &amp;)=default'],['../classsmooth_1_1feedback_1_1PID.html#ab1076ca62fa37eb2286153bacecdcfe6',1,'smooth::feedback::PID::PID(PID &amp;&amp;)=default']]],
+  ['plus_1',['plus',['../structsmooth_1_1feedback_1_1time__trait_3_01rclcpp_1_1Time_01_4.html#a9e7e4d0841eb6de3e142971443c64ebc',1,'smooth::feedback::time_trait&lt; rclcpp::Time &gt;']]],
+  ['polish_5fqp_2',['polish_qp',['../qp__solver_8hpp.html#a36fb80ca3ba9f3b53ce13ae2af358bc6',1,'smooth::feedback::detail']]],
+  ['predict_3',['predict',['../classsmooth_1_1feedback_1_1EKF.html#a2d0f818873bae3eff990568295a9bcca',1,'smooth::feedback::EKF']]]
 ];
