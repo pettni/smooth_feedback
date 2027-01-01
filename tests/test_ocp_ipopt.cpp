@@ -23,6 +23,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
+#include <tuple>
+
 #include <Eigen/Core>
 #include <gtest/gtest.h>
 
@@ -31,6 +33,23 @@
 
 template<typename T, std::size_t N>
 using Vec = Eigen::Vector<T, N>;
+
+namespace {
+
+// The linear terms each select consecutive entries of the concatenated inputs.
+template<int Inputs, int Outputs, int First, class F>
+struct Projection : F
+{
+  auto value_and_jacobian(const auto &... args) const
+  {
+    Eigen::Matrix<double, Outputs, Inputs> J = Eigen::Matrix<double, Outputs, Inputs>::Zero();
+    J.template middleCols<Outputs>(First).setIdentity();
+    return std::make_tuple((*this)(args...), J);
+  }
+
+  Eigen::Matrix<double, Inputs, Inputs * Outputs> hessian(const auto &...) const
+  { return Eigen::Matrix<double, Inputs, Inputs * Outputs>::Zero(); }
+};
 
 /// @brief Objective function
 const auto theta = []<typename T>(T, const Vec<T, 2> &, const Vec<T, 2> &, const Vec<T, 1> & q) -> T { return q.x(); };
@@ -41,8 +60,17 @@ const auto f = []<typename T>(T, const Vec<T, 2> & x, const Vec<T, 1> & u) -> Ve
 };
 
 /// @brief Integrals
-const auto g = []<typename T>(T, const Vec<T, 2> & x, const Vec<T, 1> & u) -> Vec<T, 1> {
-  return Vec<T, 1>{{x.squaredNorm() + u.squaredNorm()}};
+struct RunningCost
+{
+  template<typename T>
+  Vec<T, 1> operator()(T, const Vec<T, 2> & x, const Vec<T, 1> & u) const
+  { return Vec<T, 1>{{x.squaredNorm() + u.squaredNorm()}}; }
+
+  auto value_and_jacobian(double t, const Vec<double, 2> & x, const Vec<double, 1> & u) const
+  { return std::make_tuple((*this)(t, x, u), Eigen::RowVector4d(0., 2 * x.x(), 2 * x.y(), 2 * u.x())); }
+
+  Eigen::Matrix4d hessian(double, const Vec<double, 2> &, const Vec<double, 1> &) const
+  { return Eigen::Vector4d(0., 2., 2., 2.).asDiagonal(); }
 };
 
 /// @brief Running constraints
@@ -55,37 +83,37 @@ const auto ce = []<typename T>(T tf, const Vec<T, 2> & x0, const Vec<T, 2> & xf,
   return ret;
 };
 
-/// @brief Range to std::vector
-const auto r2v = []<std::ranges::range R>(const R & r) {
-  return std::vector(std::ranges::begin(r), std::ranges::end(r));
+using Problem = smooth::feedback::OCP<
+  Eigen::Vector2d,
+  Vec<double, 1>,
+  Projection<6, 1, 5, decltype(theta)>,
+  Projection<4, 2, 2, decltype(f)>,
+  RunningCost,
+  Projection<4, 1, 3, decltype(cr)>,
+  Projection<6, 5, 0, decltype(ce)>>;
+
+const Problem ocp{
+  .theta = {},
+  .f     = {},
+  .g     = {},
+  .cr    = {},
+  .crl   = Vec<double, 1>{{-1}},
+  .cru   = Vec<double, 1>{{1}},
+  .ce    = {},
+  .cel   = Vec<double, 5>{{3, 1, 1, 0, 0}},
+  .ceu   = Vec<double, 5>{{6, 1, 1, 0, 0}},
 };
 
-TEST(OcpIpopt, Solve)
+auto make_mesh()
 {
-  // define optimal control problem
-  smooth::feedback::
-    OCP<Eigen::Vector2d, Vec<double, 1>, decltype(theta), decltype(f), decltype(g), decltype(cr), decltype(ce)>
-      ocp{
-        .theta = theta,
-        .f     = f,
-        .g     = g,
-        .cr    = cr,
-        .crl   = Vec<double, 1>{{-1}},
-        .cru   = Vec<double, 1>{{1}},
-        .ce    = ce,
-        .cel   = Vec<double, 5>{{3, 1, 1, 0, 0}},
-        .ceu   = Vec<double, 5>{{6, 1, 1, 0, 0}},
-      };
-
-  // define mesh
   smooth::feedback::Mesh mesh;
   mesh.refine_ph(0, 4 * 5);
+  return mesh;
+}
 
-  // transcribe optimal control problem to nonlinear programming problem
-  const auto nlp = smooth::feedback::ocp_to_nlp(ocp, mesh);
-
-  // solve nonlinear programming problem
-  const auto nlp_sol = smooth::feedback::solve_nlp_ipopt(
+auto solve(const auto & nlp)
+{
+  return smooth::feedback::solve_nlp_ipopt(
     nlp,
     std::nullopt,
     {
@@ -98,10 +126,27 @@ TEST(OcpIpopt, Solve)
     {
       {"tol", 1e-8},
     });
+}
 
+TEST(OcpIpopt, NumericalDerivatives)
+{
+  const auto mesh      = make_mesh();
+  const auto reference = solve(smooth::feedback::ocp_to_nlp<smooth::diff::Type::Analytic>(ocp, mesh));
+  const auto numerical = solve(smooth::feedback::ocp_to_nlp<smooth::diff::Type::Numerical>(ocp, mesh));
+  ASSERT_EQ(reference.status, smooth::feedback::NLPSolution::Status::Optimal);
+  ASSERT_EQ(numerical.status, smooth::feedback::NLPSolution::Status::Optimal);
+  EXPECT_LE((numerical.x - reference.x).lpNorm<Eigen::Infinity>(), 1e-5);
+  EXPECT_NEAR(numerical.objective, reference.objective, 1e-6);
+}
+
+TEST(OcpIpopt, WarmStart)
+{
+  const auto mesh    = make_mesh();
+  const auto nlp     = smooth::feedback::ocp_to_nlp<smooth::diff::Type::Analytic>(ocp, mesh);
+  const auto nlp_sol = solve(nlp);
   ASSERT_EQ(nlp_sol.status, smooth::feedback::NLPSolution::Status::Optimal);
 
-  // convert solution of nlp insto solution of ocp
+  // convert solution of nlp into solution of ocp
   const auto ocp_sol = smooth::feedback::nlpsol_to_ocpsol(ocp, mesh, nlp_sol);
 
   const auto nlp_sol_copy = smooth::feedback::ocpsol_to_nlpsol(ocp, mesh, ocp_sol);
@@ -125,6 +170,8 @@ TEST(OcpIpopt, Solve)
     {
       {"tol", 1e-8},
     });
-
+  ASSERT_EQ(nlp_sol_warm.status, smooth::feedback::NLPSolution::Status::Optimal);
   ASSERT_LE(nlp_sol_warm.iter, 6);
 }
+
+}  // namespace
