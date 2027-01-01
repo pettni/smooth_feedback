@@ -368,8 +368,8 @@ void ocp_to_qp_update_ce(
   block_write(qp.A, cecon_B, xvar_B, dceval.middleCols(1, Nx));                     // dce / dx0
   block_write(qp.A, cecon_B, xvar_B + xvar_L - Nx, dceval.middleCols(1 + Nx, Nx));  // dce / dxf
 
-  qp.l.segment<cecon_L>(cecon_B) = ocp.cel - ceval;
-  qp.u.segment<cecon_L>(cecon_B) = ocp.ceu - ceval;
+  qp.l.segment(cecon_B, cecon_L) = ocp.cel - ceval;
+  qp.u.segment(cecon_B, cecon_L) = ocp.ceu - ceval;
 }
 
 /**

@@ -60,8 +60,13 @@ jobs:
           sudo cmake --install deps/smooth/build
 
       - name: Build and test
+        env:
+          # Ubuntu's Ipopt initializes Open MPI before main. Its memory patcher conflicts with ASan.
+          OMPI_MCA_memory: "^patcher"
+          LSAN_OPTIONS: suppressions=${{ github.workspace }}/.github/mpi.lsan
         run: |
-          cmake --preset ci
+          # GCC 15 diagnoses Eigen 3.4 vector loads even when the packet loop is empty.
+          cmake --preset ci -DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG -Wno-error=array-bounds -Wno-error=null-dereference"
           cmake --build --preset ${{ matrix.preset }}
           ctest --preset ${{ matrix.preset }}
 
