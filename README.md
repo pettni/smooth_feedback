@@ -28,8 +28,14 @@ coverage and sanitizers in Debug.
 
 ## Control on Lie groups
 
-These controllers are implemented for systems with dynamics on the form
-![](https://latex.codecogs.com/png.image?\dpi{110}&space;\mathrm{d}^r&space;\mathbf{x}_t&space;=&space;f(t,&space;\mathbf{x},&space;\mathbf{u}),&space;\quad&space;t&space;\in&space;\mathbb{T},\mathbf{x}&space;\in&space;\mathbb{X},&space;\mathbf{u}&space;\in&space;\mathbb{U}) where `T` is a `smooth::feedback::Time`, `X` is a `smooth::LieGroup`, and `U` is a `smooth::Manifold`. 
+The controllers use dynamics of the form
+
+$$
+\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x}, \mathbf{u}), \qquad
+t \in \mathbb{T}, \quad \mathbf{x} \in \mathbb{X}, \quad \mathbf{u} \in \mathbb{U}.
+$$
+
+Here `T` is a `smooth::feedback::Time`, `X` is a `smooth::LieGroup`, and `U` is a `smooth::Manifold`.
 
 Nonlinearities are handled via linearization around a reference point or trajectory.
 For group-linear dynamics this automatically results in a linear system in the tangent space, 
@@ -37,7 +43,14 @@ in which case these algorithms are expected to work very well. Linearization is 
 [automatic differentiation][ad-link]. For this to work with the most performant methods (e.g. [autodiff][autodiff-link]) the functions must be templated on the scalar type. 
 The dynamical system
 
-![](https://latex.codecogs.com/png.latex?%5CSigma%20%3A%20%5Cleft%5C%7B%20%5Cbegin%7Baligned%7D%20%5Cmathrm%7Bd%7D%5Er%20%5Cmathbf%7Bx%7D_t%20%26%3D%20v%28t%29%2C%20%5Cquad%20%5Cmathbf%7Bx%7D%28t%29%20%5Cin%20%5Cmathbb%7BSE%7D%282%29%2C%20v%20%5Cin%20%5Cmathbb%7BR%7D%5E3%20%5C%5C%20%5Cfrac%7B%5Cmathrm%7Bd%7D%7D%7B%5Cmathrm%7Bd%7Dt%7D%20v%28t%29%20%26%3D%20A%20v%20&plus;%20B%20u%2C%20%5Cquad%20u%20%5Cin%20%5Cmathbb%7BR%7D%5E2%20%5Cend%7Baligned%7D%20%5Cright.)
+$$
+\Sigma: \left\lbrace
+\begin{aligned}
+\mathrm{d}^r \mathbf{x}_t &= v(t), & \mathbf{x}(t) &\in \mathrm{SE}(2), & v &\in \mathbb{R}^3, \\
+\frac{\mathrm{d}v}{\mathrm{d}t} &= Av + Bu, & u &\in \mathbb{R}^2
+\end{aligned}
+\right.
+$$
 
 can be defined via a lambda function that supports automatic differentiation as follows:
 ```cpp
@@ -156,8 +169,12 @@ auto [u_asif, code] = asif(t, x, u_des, h, bu);
 
 ## Estimation on Lie groups
 
-Estimators take system models on the form
-![](https://latex.codecogs.com/png.image?\dpi{110}&space;\mathrm{d}^r&space;\mathbf{x}_t&space;=&space;f(t,&space;\mathbf{x}),&space;\quad&space;\mathbf{x}&space;\in&space;\mathbb{X}) where `X` is a `smooth::LieGroup`, and measurements on the form ![](https://latex.codecogs.com/png.image?\dpi{110}&space;\mathbf{y}&space;=&space;h(\mathbf{x})&space;\oplus_r&space;w,&space;\;&space;w&space;\in&space;\mathcal&space;N(0,&space;R)).
+For a state $\mathbf{x} \in \mathbb{X}$, where `X` is a `smooth::LieGroup`, the estimators use the dynamics
+$\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x})$ and the measurement model
+
+$$
+\mathbf{y} = h(\mathbf{x}) \oplus_r w, \qquad w \sim \mathcal{N}(0, R).
+$$
 
 
 To use in a feedback loop for a controlled system use partial application:
