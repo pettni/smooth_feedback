@@ -26,6 +26,9 @@ With CMake 3.25 or newer, Ninja and the test dependencies installed, run
 `cmake --workflow --preset ci` runs both configurations. CI requires autodiff 1.x and enables
 coverage and sanitizers in Debug.
 
+CI builds in `build/ci`. For standalone CMake builds, use `-DSMOOTH_FEEDBACK_BUILD_TESTS=ON`
+and optionally `-DSMOOTH_FEEDBACK_ENABLE_SANITIZERS=ON` or `-DSMOOTH_FEEDBACK_ENABLE_COVERAGE=ON`.
+
 ## Control on Lie groups
 
 The controllers use dynamics of the form
