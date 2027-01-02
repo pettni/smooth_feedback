@@ -42,7 +42,7 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build clang libboost-dev libeigen3-dev libgtest-dev libfmt-dev gcovr \
+            cmake ninja-build clang libboost-dev libeigen3-dev libgtest-dev pkg-config gcovr \
             coinor-libipopt-dev liblapack-dev libblas-dev
 
       - name: Install autodiff

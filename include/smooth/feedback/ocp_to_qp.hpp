@@ -205,7 +205,6 @@ void ocp_to_qp_update_dyn(
   auto && xl_fun,
   auto && ul_fun)
 {
-  using utils::zip;
   using namespace std::views;
   using ocp_t = typename std::decay_t<decltype(ocp)>;
   using X     = typename ocp_t::X;

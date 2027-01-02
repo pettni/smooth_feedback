@@ -92,7 +92,6 @@ endif()
 
 find_package(Matplot++ QUIET)
 if(${Matplot++_FOUND})
-  set(CMAKE_CXX_STANDARD 20) # thanks Matplot++
   target_compile_definitions(asif_doubleintegrator PRIVATE ENABLE_PLOTTING)
   target_link_libraries(asif_doubleintegrator Matplot++::matplot)
 

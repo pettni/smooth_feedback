@@ -14,8 +14,8 @@
 
 #ifdef ENABLE_PLOTTING
 #include <matplot/matplot.h>
-
-#include "common.hpp"
+#include <ranges>
+#include <vector>
 #endif
 
 using namespace std::chrono;
@@ -50,9 +50,9 @@ int main()
 #ifdef ENABLE_PLOTTING
   using namespace matplot;
 
-  const auto tt         = linspace(0., ocpsol.tf, 500);
-  const auto tt_nodes   = r2v(mesh.all_nodes() | std::views::transform([&](double d) { return d * ocpsol.tf; }));
-  const auto tt_weights = r2v(mesh.all_weights());
+  const auto tt = linspace(0., ocpsol.tf, 500);
+  const auto tt_nodes =
+    mesh.all_nodes() | std::views::transform([&](double d) { return d * ocpsol.tf; }) | std::ranges::to<std::vector>();
 
   figure();
   hold(on);

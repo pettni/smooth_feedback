@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.20)
 project(smooth_feedback VERSION 0.0.1)
 
 include(GNUInstallDirs)
@@ -8,7 +8,7 @@ option(BUILD_EXAMPLES "Build the examples." OFF)
 option(BUILD_TESTS "Build tests." OFF)
 
 find_package(Boost REQUIRED)
-find_package(smooth REQUIRED)
+find_package(smooth 2.0.0 REQUIRED)
 
 # ---------------------------------------------------------------------------------------
 # TARGETS
@@ -16,7 +16,7 @@ find_package(smooth REQUIRED)
 
 add_library(feedback INTERFACE)
 add_library(smooth::feedback ALIAS feedback)
-target_compile_features(feedback INTERFACE cxx_std_20)
+target_compile_features(feedback INTERFACE cxx_std_23)
 target_include_directories(
   feedback INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
                      $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>

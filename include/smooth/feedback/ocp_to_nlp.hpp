@@ -7,6 +7,9 @@
  * @brief Formulate optimal control problem as a nonlinear program
  */
 
+#include <ranges>
+#include <utility>
+
 #include <Eigen/Core>
 #include <smooth/concepts/lie_group.hpp>
 
@@ -145,7 +148,7 @@ public:
     // running constraints (scaled by quadrature weights)
     gl_.segment(crcon_B, crcon_L) = ocp.crl.replicate(N_, 1);
     gu_.segment(crcon_B, crcon_L) = ocp.cru.replicate(N_, 1);
-    for (const auto & [i, w] : utils::zip(std::views::iota(0u, N_), mesh_.all_weights())) {
+    for (const auto & [i, w] : zip(iota(0u, N_), mesh_.all_weights())) {
       gl_.segment(crcon_B + i * ocp_.Ncr, ocp_.Ncr) *= w_scaling_ * w;
       gu_.segment(crcon_B + i * ocp_.Ncr, ocp_.Ncr) *= w_scaling_ * w;
     }
@@ -535,9 +538,9 @@ NLPSolution ocpsol_to_nlpsol(const FlatOCPType auto & ocp, const MeshType auto &
   lambda.segment(qcon_B, qcon_L)   = ocpsol.lambda_q;
   lambda.segment(cecon_B, cecon_L) = ocpsol.lambda_ce;
 
-  for (const auto & [i, tau] : utils::zip(std::views::iota(0u), mesh.all_nodes())) {
+  for (const auto & [i, tau] : std::views::enumerate(mesh.all_nodes())) {
     x.segment(xvar_B + i * ocp.Nx, ocp.Nx) = ocpsol.x(t0 + tau * (tf - t0));
-    if (i < N) {
+    if (std::cmp_less(i, N)) {
       x.segment(uvar_B + i * ocp.Nu, ocp.Nu)         = ocpsol.u(t0 + tau * (tf - t0));
       lambda.segment(dcon_B + i * ocp.Nx, ocp.Nx)    = ocpsol.lambda_dyn(t0 + tau * (tf - t0));
       lambda.segment(crcon_B + i * ocp.Ncr, ocp.Ncr) = ocpsol.lambda_cr(t0 + tau * (tf - t0));

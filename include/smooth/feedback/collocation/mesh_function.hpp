@@ -123,7 +123,6 @@ void mesh_eval(
   std::ranges::range auto && us,
   bool scale = false)
 {
-  using utils::zip, std::views::iota;
   using X = PlainObject<std::decay_t<std::ranges::range_value_t<decltype(xs)>>>;
   using U = PlainObject<std::decay_t<std::ranges::range_value_t<decltype(us)>>>;
 
@@ -281,7 +280,6 @@ void mesh_integrate(
   std::ranges::range auto && xs,
   std::ranges::range auto && us)
 {
-  using utils::zip, std::views::iota;
   using X = PlainObject<std::decay_t<std::ranges::range_value_t<decltype(xs)>>>;
   using U = PlainObject<std::decay_t<std::ranges::range_value_t<decltype(us)>>>;
 
@@ -458,7 +456,6 @@ void mesh_dyn(
   std::ranges::range auto && xs,
   std::ranges::range auto && us)
 {
-  using utils::zip, std::views::iota;
   using X = PlainObject<std::decay_t<std::ranges::range_value_t<decltype(xs)>>>;
   using U = PlainObject<std::decay_t<std::ranges::range_value_t<decltype(us)>>>;
 

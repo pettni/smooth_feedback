@@ -4,6 +4,7 @@
 #include <iostream>
 #include <ranges>
 #include <sstream>
+#include <vector>
 
 #include <gflags/gflags.h>
 #include <matplot/matplot.h>
@@ -165,13 +166,10 @@ int main(int argc, char ** argv)
 
       // generate sparse problems
       std::vector<smooth::feedback::QuadraticProgram<-1, -1>> qp_list;
-      std::vector<smooth::feedback::QuadraticProgramSparse<double>> qp_sparse_list;
 
       std::generate_n(std::back_inserter(qp_list), FLAGS_batch, [&]() { return random_qp(m, n, density, rng); });
 
-      std::transform(qp_list.begin(), qp_list.end(), std::back_inserter(qp_sparse_list), [](const auto & qp) {
-        return qp_dense_to_sparse(qp);
-      });
+      const auto qp_sparse_list = qp_list | std::views::transform(qp_dense_to_sparse) | std::ranges::to<std::vector>();
 
       auto smooth_d_res = solve_batch<SmoothWrapper<smooth::feedback::QuadraticProgram<-1, -1>>>(qp_list, prm);
 
