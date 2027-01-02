@@ -3,18 +3,9 @@ project(smooth_feedback VERSION 0.0.1)
 
 include(GNUInstallDirs)
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED BUILD_BENCHMARKS AND NOT DEFINED SMOOTH_FEEDBACK_BUILD_BENCHMARKS)
-  set(SMOOTH_FEEDBACK_BUILD_BENCHMARKS "${BUILD_BENCHMARKS}")
-endif()
-option(SMOOTH_FEEDBACK_BUILD_BENCHMARKS "Build the benchmarks." OFF)
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED BUILD_EXAMPLES AND NOT DEFINED SMOOTH_FEEDBACK_BUILD_EXAMPLES)
-  set(SMOOTH_FEEDBACK_BUILD_EXAMPLES "${BUILD_EXAMPLES}")
-endif()
-option(SMOOTH_FEEDBACK_BUILD_EXAMPLES "Build the examples." OFF)
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED BUILD_TESTS AND NOT DEFINED SMOOTH_FEEDBACK_BUILD_TESTS)
-  set(SMOOTH_FEEDBACK_BUILD_TESTS "${BUILD_TESTS}")
-endif()
-option(SMOOTH_FEEDBACK_BUILD_TESTS "Build tests." OFF)
+option(BUILD_BENCHMARKS "Build the benchmarks." OFF)
+option(BUILD_EXAMPLES "Build the examples." OFF)
+option(BUILD_TESTS "Build tests." OFF)
 
 find_package(Boost REQUIRED)
 find_package(smooth REQUIRED)
@@ -89,15 +80,15 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
 # EXECUTABLES
 # ---------------------------------------------------------------------------------------
 
-if(SMOOTH_FEEDBACK_BUILD_BENCHMARKS)
+if(BUILD_BENCHMARKS)
   add_subdirectory(benchmarks)
 endif()
 
-if(SMOOTH_FEEDBACK_BUILD_EXAMPLES)
+if(BUILD_EXAMPLES)
   add_subdirectory(examples)
 endif()
 
-if(SMOOTH_FEEDBACK_BUILD_TESTS)
+if(BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
 endif()

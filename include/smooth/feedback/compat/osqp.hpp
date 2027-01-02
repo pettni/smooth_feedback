@@ -149,3 +149,5 @@ QPSolution<-1, -1, double> solve_qp_osqp(
 }
 
 }  // namespace smooth::feedback
+
+#endif  // SMOOTH__FEEDBACK__COMPAT__OSQP_HPP_
