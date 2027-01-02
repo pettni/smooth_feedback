@@ -10,7 +10,7 @@
   <license>MIT</license>
 
   <depend>boost</depend>
-  <depend>smooth</depend>
+  <depend version_gte="2.0.0">smooth</depend>
 
   <buildtool_depend>cmake</buildtool_depend>
 

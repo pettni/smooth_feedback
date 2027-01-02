@@ -9,7 +9,7 @@
 
 Tool collection for control and estimation on Lie groups leveraging the [smooth][smooth-link] library.
 
-* Requirements: C++20, Eigen 3.4, boost::numeric::odeint, [smooth][smooth-link]
+* Requirements: C++23, CMake 3.20+, Eigen 3.4, boost::numeric::odeint, [smooth][smooth-link] 2.0.0+
 * [Documentation][doc-link]
 * [Analytic derivatives](https://github.com/pettni/smooth_feedback/blob/master/examples/ocp_doubleintegrator.hpp) use `value_and_jacobian` to return the value and Jacobian together.
 

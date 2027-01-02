@@ -16,8 +16,8 @@
 
 #ifdef ENABLE_PLOTTING
 #include <matplot/matplot.h>
-
-#include "common.hpp"
+#include <ranges>
+#include <vector>
 #endif
 
 int main()
@@ -99,7 +99,8 @@ int main()
   using namespace matplot;
 
   const auto tt       = linspace(0., sols.back().tf, 500);
-  const auto tt_nodes = r2v(mesh.all_nodes() | std::views::transform([&](double d) { return d * sols.back().tf; }));
+  const auto tt_nodes = mesh.all_nodes() | std::views::transform([&](double d) { return d * sols.back().tf; })
+                      | std::ranges::to<std::vector>();
 
   figure();
   hold(on);

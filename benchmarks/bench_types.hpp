@@ -1,5 +1,7 @@
 // Copyright (C) 2022 Petter Nilsson, John B. Mains. MIT License.
 
+#pragma once
+
 #include <chrono>
 #include <fstream>
 #include <iostream>

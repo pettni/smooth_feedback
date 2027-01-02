@@ -7,6 +7,8 @@
  * @brief Collocation dynamics constraints.
  */
 
+#include <ranges>
+
 #include <Eigen/Core>
 
 #include "mesh.hpp"
@@ -28,7 +30,6 @@ namespace smooth::feedback {
 Eigen::VectorXd
 mesh_dyn_error(auto && f, const MeshType auto & m, const double t0, const double tf, auto && xfun, auto && ufun)
 {
-  using smooth::utils::zip;
   static constexpr auto Nx = std::invoke_result_t<decltype(xfun), double>::SizeAtCompileTime;
 
   static_assert(Nx > 0, "Static size required");
@@ -44,7 +45,7 @@ mesh_dyn_error(auto && f, const MeshType auto & m, const double t0, const double
     // evaluate xs and F at those points
     Eigen::Matrix<double, Nx, -1> Fval(Nx, Kext + 1);
     Eigen::Matrix<double, Nx, -1> Xval(Nx, Kext + 1);
-    for (const auto & [j, tau] : zip(std::views::iota(0u, Kext + 1), m.interval_nodes(ival))) {
+    for (const auto & [j, tau] : std::views::enumerate(m.interval_nodes(ival))) {
       const double tj = t0 + (tf - t0) * tau;
 
       // evaluate x and u values at tj using current degree polynomials

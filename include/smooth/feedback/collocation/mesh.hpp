@@ -22,10 +22,8 @@
 
 namespace smooth::feedback {
 
-using smooth::utils::zip;
-
 using std::views::iota, std::views::drop, std::views::reverse, std::views::take, std::views::transform,
-  std::views::join;
+  std::views::join, std::views::zip;
 
 namespace detail {
 
