@@ -2,7 +2,7 @@ var searchData=
 [
   ['scale_0',['scale',['../classsmooth_1_1feedback_1_1QPSolver.html#aafe57eef4abfe35b417b2b28c75909f9',1,'smooth::feedback::QPSolver']]],
   ['scaling_1',['scaling',['../structsmooth_1_1feedback_1_1QPSolverParams.html#a376640aa39c3016d33ad922653236649',1,'smooth::feedback::QPSolverParams']]],
-  ['set_20invariance_20filtering_20asif_2',['Active Set Invariance Filtering (ASIF)',['../index.html#autotoc_md5',1,'']]],
+  ['set_20invariance_20filtering_20asif_2',['Active Set Invariance Filtering (ASIF)',['../index.html#autotoc_md4',1,'']]],
   ['set_5fkd_3',['set_kd',['../classsmooth_1_1feedback_1_1PID.html#a324518b9eb67461f3f3bcfe68224851c',1,'smooth::feedback::PID::set_kd(double kd)'],['../classsmooth_1_1feedback_1_1PID.html#a23d3b7c01ce2a81f387ff8e00f5f91ef',1,'smooth::feedback::PID::set_kd(const Eigen::MatrixBase&lt; Derived &gt; &amp;kd)']]],
   ['set_5fki_4',['set_ki',['../classsmooth_1_1feedback_1_1PID.html#a843d255f93fac8bce487eecfe949abff',1,'smooth::feedback::PID::set_ki(double ki)'],['../classsmooth_1_1feedback_1_1PID.html#ac890915adef567b343ec88a5fccf9fb3',1,'smooth::feedback::PID::set_ki(const Eigen::MatrixBase&lt; Derived &gt; &amp;ki)']]],
   ['set_5fkp_5',['set_kp',['../classsmooth_1_1feedback_1_1PID.html#ae86c73bb3f865d84499c9919ebcd3f23',1,'smooth::feedback::PID::set_kp(double kp)'],['../classsmooth_1_1feedback_1_1PID.html#a01702ec97df075468ff8de86f3106ad3',1,'smooth::feedback::PID::set_kp(const Eigen::MatrixBase&lt; Derived &gt; &amp;kp)']]],
@@ -21,7 +21,7 @@ var searchData=
   ['solve_5fnlp_5fipopt_18',['solve_nlp_ipopt',['../ipopt_8hpp.html#a83d6bdd3f53c92dc0d6dea51a6cbcd27',1,'smooth::feedback']]],
   ['solve_5fqp_19',['solve_qp',['../qp__solver_8hpp.html#a283bbafbfd5264d629f02ad495e896d8',1,'smooth::feedback']]],
   ['solve_5fqp_5fosqp_20',['solve_qp_osqp',['../osqp_8hpp.html#a06fe30d7710b8815813cf4a06adb08c5',1,'smooth::feedback']]],
-  ['solver_21',['Fast QP Solver',['../index.html#autotoc_md9',1,'']]],
+  ['solver_21',['Fast QP Solver',['../index.html#autotoc_md8',1,'']]],
   ['sparse_2ehpp_22',['sparse.hpp',['../sparse_8hpp.html',1,'']]],
   ['status_23',['Status',['../structsmooth_1_1feedback_1_1NLPSolution.html#a0eef2fdf38dd3ea8e2473360fbd34fe8',1,'smooth::feedback::NLPSolution']]],
   ['status_24',['status',['../structsmooth_1_1feedback_1_1NLPSolution.html#aa83844b0fd1dfc0d9f453671a2082e0a',1,'smooth::feedback::NLPSolution']]],

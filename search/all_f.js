@@ -3,7 +3,7 @@ var searchData=
   ['q_0',['Q',['../structsmooth_1_1feedback_1_1MPCWeights.html#a724e25e4cddff95d00df5c4b15d330b1',1,'smooth::feedback::MPCWeights::Q'],['../structsmooth_1_1feedback_1_1OCPSolution.html#ad3a63df7969b69b35d84a5da7fac171a',1,'smooth::feedback::OCPSolution::Q']]],
   ['q_1',['q',['../structsmooth_1_1feedback_1_1QuadraticProgram.html#af9cfac2013f678eb683f2bf5fa8e5aee',1,'smooth::feedback::QuadraticProgram::q'],['../structsmooth_1_1feedback_1_1QuadraticProgramSparse.html#a7cff5c59c37d778e10785d29e7715989',1,'smooth::feedback::QuadraticProgramSparse::q']]],
   ['qp_2',['qp',['../structsmooth_1_1feedback_1_1ASIFilterParams.html#a3307bb4c2dbd8faefaa35c6b4c0dab9d',1,'smooth::feedback::ASIFilterParams::qp'],['../structsmooth_1_1feedback_1_1MPCParams.html#a5fca7a42cfa6f39d314a0d3a6d207c99',1,'smooth::feedback::MPCParams::qp']]],
-  ['qp_20solver_3',['Fast QP Solver',['../index.html#autotoc_md9',1,'']]],
+  ['qp_20solver_3',['Fast QP Solver',['../index.html#autotoc_md8',1,'']]],
   ['qp_2ehpp_4',['qp.hpp',['../qp_8hpp.html',1,'']]],
   ['qp_5fsolver_2ehpp_5',['qp_solver.hpp',['../qp__solver_8hpp.html',1,'']]],
   ['qpsol_5fto_5focpsol_6',['qpsol_to_ocpsol',['../ocp__to__qp_8hpp.html#a7e907e31a7faca2612afc5aab873b2fb',1,'smooth::feedback']]],

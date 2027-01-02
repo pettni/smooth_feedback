@@ -8,6 +8,6 @@ var searchData=
   ['lambda_5fq_5',['lambda_q',['../structsmooth_1_1feedback_1_1OCPSolution.html#acbfc62aecff77f61d0fe1eaec1119317',1,'smooth::feedback::OCPSolution']]],
   ['ldltwrapper_6',['LDLTWrapper',['../structsmooth_1_1feedback_1_1detail_1_1LDLTWrapper.html',1,'smooth::feedback::detail']]],
   ['lgr_5fplus_5fone_7',['lgr_plus_one',['../mesh_8hpp.html#a7564ac413995f980db242faa46af2311',1,'smooth::feedback::detail']]],
-  ['lie_20groups_8',['Lie groups',['../index.html#autotoc_md2',1,'Control on Lie groups'],['../index.html#autotoc_md6',1,'Estimation on Lie groups'],['../index.html',1,'smooth_feedback: Control and estimation on Lie groups']]],
+  ['lie_20groups_8',['Lie groups',['../index.html#autotoc_md1',1,'Control on Lie groups'],['../index.html#autotoc_md5',1,'Estimation on Lie groups'],['../index.html',1,'smooth_feedback: Control and estimation on Lie groups']]],
   ['list_9',['Todo List',['../todo.html',1,'']]]
 ];

@@ -89,20 +89,12 @@ $(function() {
 <ul>
 <li>Requirements: C++20, Eigen 3.4, boost::numeric::odeint, <a href="https://github.com/pettni/smooth/">smooth</a></li>
 <li><a href="https://pettni.github.io/smooth_feedback/">Documentation</a></li>
+<li><a href="https://github.com/pettni/smooth_feedback/blob/master/examples/ocp_doubleintegrator.hpp">Analytic derivatives</a> use <span class="tt">value_and_jacobian</span> to return the value and Jacobian together.</li>
 </ul>
-<p>Analytic objectives require <a href="https://github.com/pettni/smooth/pull/78">smooth with joint value and Jacobian evaluation</a>. Replace <span class="tt">jacobian(args...)</span> with <span class="tt">value_and_jacobian(args...)</span> returning <span class="tt">std::make_tuple(value, J)</span>. Keep <span class="tt">operator()</span> for value-only calls and <span class="tt">hessian()</span> for second derivatives. See <a href="examples/ocp_doubleintegrator.hpp">the double integrator</a> for a complete example.</p>
+<p>To run the Debug and Release tests, use <span class="tt">cmake --workflow --preset ci</span> with CMake 3.25+, Ninja and the test dependencies.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
-CMake presets</h1>
-<p>With CMake 3.25 or newer, Ninja and the test dependencies installed, run <span class="tt">cmake --preset default</span>, then <span class="tt">cmake --build --preset debug</span> and <span class="tt">ctest --preset debug</span>. Use <span class="tt">release</span> for an optimized build. <span class="tt">cmake --workflow --preset ci</span> runs both configurations. CI requires autodiff 1.x and enables coverage and sanitizers in Debug.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Control on Lie groups</h1>
-<p>The controllers use dynamics of the form</p>
-<p class="formulaDsp">
-\[\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x}, \mathbf{u}), \qquad
-t \in \mathbb{T}, \quad \mathbf{x} \in \mathbb{X}, \quad \mathbf{u} \in \mathbb{U}.
-\]
-</p>
-<p>Here <span class="tt">T</span> is a <span class="tt"><a class="el" href="conceptsmooth_1_1feedback_1_1Time.html" title="A Time type supports right-addition with a double, and subtraction of two time types should be conver...">smooth::feedback::Time</a></span>, <span class="tt">X</span> is a <span class="tt">smooth::LieGroup</span>, and <span class="tt">U</span> is a <span class="tt">smooth::Manifold</span>.</p>
+<p>The controllers use dynamics \(\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x}, \mathbf{u})\), where the time, state and input types satisfy <span class="tt"><a class="el" href="conceptsmooth_1_1feedback_1_1Time.html" title="A Time type supports right-addition with a double, and subtraction of two time types should be conver...">smooth::feedback::Time</a></span>, <span class="tt">smooth::LieGroup</span> and <span class="tt">smooth::Manifold</span>, respectively.</p>
 <p>Nonlinearities are handled via linearization around a reference point or trajectory. For group-linear dynamics this automatically results in a linear system in the tangent space, in which case these algorithms are expected to work very well. Linearization is done via <a href="https://en.wikipedia.org/wiki/Automatic_differentiation">automatic differentiation</a>. For this to work with the most performant methods (e.g. <a href="https://github.com/autodiff/autodiff/">autodiff</a>) the functions must be templated on the scalar type. The dynamical system</p>
 <p class="formulaDsp">
 \[\Sigma: \left\lbrace
@@ -143,7 +135,7 @@ t \in \mathbb{T}, \quad \mathbf{x} \in \mathbb{X}, \quad \mathbf{u} \in \mathbb{
 <div class="line">  dx_dt.tail(3) = A * x.template part&lt;1&gt;() + B * u;</div>
 <div class="line">  <span class="keywordflow">return</span> dx_dt;</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 PID Control</h2>
 <ul>
 <li>Model-free</li>
@@ -170,7 +162,7 @@ PID Control</h2>
 <div class="line">Eigen::Vector3d u = pid(t, x, v);</div>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1PID_html"><div class="ttname"><a href="classsmooth_1_1feedback_1_1PID.html">smooth::feedback::PID</a></div><div class="ttdoc">Proportional-Integral-Derivative controller for Lie groups.</div><div class="ttdef"><b>Definition</b> <a href="pid_8hpp_source.html#l00039">pid.hpp:40</a></div></div>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1PID_html_a196b15d5fda83a2287f8a4937172e64c"><div class="ttname"><a href="classsmooth_1_1feedback_1_1PID.html#a196b15d5fda83a2287f8a4937172e64c">smooth::feedback::PID::set_xdes</a></div><div class="ttdeci">void set_xdes(T t0, const smooth::Spline&lt; K, G &gt; &amp;c)</div><div class="ttdoc">Set desired trajectory as a smooth::Spline.</div><div class="ttdef"><b>Definition</b> <a href="pid_8hpp_source.html#l00143">pid.hpp:143</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Model-Predictive Control</h2>
 <ul>
 <li>Automatic linearization and time discretization of nonlinear continuous dynamics</li>
@@ -192,7 +184,7 @@ Model-Predictive Control</h2>
 <div class="line"><span class="keyword">auto</span> [u, code] = mpc(t, x);</div>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1MPC_html"><div class="ttname"><a href="classsmooth_1_1feedback_1_1MPC.html">smooth::feedback::MPC</a></div><div class="ttdoc">Model-Predictive Control (MPC) on Lie groups.</div><div class="ttdef"><b>Definition</b> <a href="mpc_8hpp_source.html#l00376">mpc.hpp:377</a></div></div>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1MPC_html_ab3b7acfe0de48b39dafc7c9a6486b7c7"><div class="ttname"><a href="classsmooth_1_1feedback_1_1MPC.html#ab3b7acfe0de48b39dafc7c9a6486b7c7">smooth::feedback::MPC::set_udes</a></div><div class="ttdeci">void set_udes(std::function&lt; U(T)&gt; &amp;&amp;u_des)</div><div class="ttdoc">Set the desired input trajectory (absolute time).</div><div class="ttdef"><b>Definition</b> <a href="mpc_8hpp_source.html#l00520">mpc.hpp:520</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Active Set Invariance Filtering (ASIF)</h2>
 <ul>
 <li>Minimally invasive filtering of a control input in order to enforce state constraints. The bus in the video above is using an ASIF that avoids the red cylinder.</li>
@@ -219,20 +211,16 @@ Active Set Invariance Filtering (ASIF)</h2>
 <div class="line"><span class="comment">// get control input for time t, state x, and reference input u_des</span></div>
 <div class="line"><span class="keyword">auto</span> [u_asif, code] = asif(t, x, u_des, h, bu);</div>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1ASIFilter_html"><div class="ttname"><a href="classsmooth_1_1feedback_1_1ASIFilter.html">smooth::feedback::ASIFilter</a></div><div class="ttdoc">ASI Filter.</div><div class="ttdef"><b>Definition</b> <a href="asif_8hpp_source.html#l00042">asif.hpp:43</a></div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Estimation on Lie groups</h1>
-<p>For a state \(\mathbf{x} \in \mathbb{X}\), where <span class="tt">X</span> is a <span class="tt">smooth::LieGroup</span>, the estimators use the dynamics \(\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x})\) and the measurement model</p>
-<p class="formulaDsp">
-\[\mathbf{y} = h(\mathbf{x}) \oplus_r w, \qquad w \sim \mathcal{N}(0, R).
-\]
-</p>
+<p>For a state on a <span class="tt">smooth::LieGroup</span>, the estimators use dynamics \(\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x})\) and measurements \(\mathbf{y} = h(\mathbf{x}) \oplus_r w\) with \(w \sim \mathcal{N}(0, R)\).</p>
 <p>To use in a feedback loop for a controlled system use partial application: </p><div class="fragment"><div class="line"><span class="comment">// variable that holds current input</span></div>
 <div class="line">U&lt;double&gt; u = U&lt;double&gt;::Random();</div>
 <div class="line"><span class="comment">// closed-loop dynamics (time type must be Scalar&lt;X&gt;)</span></div>
 <div class="line"><span class="keyword">auto</span> SigmaCL = [&amp;u]&lt;<span class="keyword">typename</span> S&gt;(<span class="keywordtype">double</span> t, <span class="keyword">const</span> X&lt;S&gt; &amp; x) -&gt; smooth::Tangent&lt;X&lt;S&gt;&gt; {</div>
 <div class="line">  <span class="keywordflow">return</span> Sigma(T(t), x, u.template cast&lt;S&gt;());</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Extended Kalman Filter</h2>
 <ul>
 <li>Templated over dynamics and measurement models</li>
@@ -272,10 +260,10 @@ Extended Kalman Filter</h2>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1EKF_html_a57a23546447c59ae8dbfc4cacf23636e"><div class="ttname"><a href="classsmooth_1_1feedback_1_1EKF.html#a57a23546447c59ae8dbfc4cacf23636e">smooth::feedback::EKF::update</a></div><div class="ttdeci">void update(F &amp;&amp;h, const Y &amp;y, const Eigen::MatrixBase&lt; RDev &gt; &amp;R)</div><div class="ttdoc">Update EKF with a measurement  where .</div><div class="ttdef"><b>Definition</b> <a href="ekf_8hpp_source.html#l00117">ekf.hpp:117</a></div></div>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1EKF_html_a9195311596dd7eb2d0cbcc9dff2f7ca3"><div class="ttname"><a href="classsmooth_1_1feedback_1_1EKF.html#a9195311596dd7eb2d0cbcc9dff2f7ca3">smooth::feedback::EKF::estimate</a></div><div class="ttdeci">G estimate() const</div><div class="ttdoc">Access filter state estimate.</div><div class="ttdef"><b>Definition</b> <a href="ekf_8hpp_source.html#l00054">ekf.hpp:54</a></div></div>
 <div class="ttc" id="aclasssmooth_1_1feedback_1_1EKF_html_abc62dc4780a5e8a9e96e7bbfa9f29338"><div class="ttname"><a href="classsmooth_1_1feedback_1_1EKF.html#abc62dc4780a5e8a9e96e7bbfa9f29338">smooth::feedback::EKF::covariance</a></div><div class="ttdeci">CovT covariance() const</div><div class="ttdoc">Access filter covariance.</div><div class="ttdef"><b>Definition</b> <a href="ekf_8hpp_source.html#l00059">ekf.hpp:59</a></div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Optimization</h1>
 <p>MPC and ASIF relies on online quadratic program optimization.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Fast QP Solver</h2>
 <ul>
 <li>Eigen-native port of the <a href="https://osqp.org/">operator splitting QP solver</a>.</li>
