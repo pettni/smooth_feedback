@@ -11,31 +11,16 @@ Tool collection for control and estimation on Lie groups leveraging the [smooth]
 
 * Requirements: C++20, Eigen 3.4, boost::numeric::odeint, [smooth][smooth-link]
 * [Documentation][doc-link]
+* [Analytic derivatives](https://github.com/pettni/smooth_feedback/blob/master/examples/ocp_doubleintegrator.hpp) use `value_and_jacobian` to return the value and Jacobian together.
 
-
-Analytic objectives require [smooth with joint value and Jacobian evaluation](https://github.com/pettni/smooth/pull/78).
-Replace `jacobian(args...)` with `value_and_jacobian(args...)` returning
-`std::make_tuple(value, J)`. Keep `operator()` for value-only calls and `hessian()` for second derivatives.
-See [the double integrator](examples/ocp_doubleintegrator.hpp) for a complete example.
-
-## CMake presets
-
-With CMake 3.25 or newer, Ninja and the test dependencies installed, run
-`cmake --preset default`, then `cmake --build --preset debug` and
-`ctest --preset debug`. Use `release` for an optimized build.
-`cmake --workflow --preset ci` runs both configurations. CI requires autodiff 1.x and enables
-coverage and sanitizers in Debug.
+To run the Debug and Release tests, use `cmake --workflow --preset ci`
+with CMake 3.25+, Ninja and the test dependencies.
 
 ## Control on Lie groups
 
-The controllers use dynamics of the form
-
-$$
-\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x}, \mathbf{u}), \qquad
-t \in \mathbb{T}, \quad \mathbf{x} \in \mathbb{X}, \quad \mathbf{u} \in \mathbb{U}.
-$$
-
-Here `T` is a `smooth::feedback::Time`, `X` is a `smooth::LieGroup`, and `U` is a `smooth::Manifold`.
+The controllers use dynamics $\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x}, \mathbf{u})$,
+where the time, state and input types satisfy `smooth::feedback::Time`, `smooth::LieGroup`
+and `smooth::Manifold`, respectively.
 
 Nonlinearities are handled via linearization around a reference point or trajectory.
 For group-linear dynamics this automatically results in a linear system in the tangent space, 
@@ -169,13 +154,9 @@ auto [u_asif, code] = asif(t, x, u_des, h, bu);
 
 ## Estimation on Lie groups
 
-For a state $\mathbf{x} \in \mathbb{X}$, where `X` is a `smooth::LieGroup`, the estimators use the dynamics
-$\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x})$ and the measurement model
-
-$$
-\mathbf{y} = h(\mathbf{x}) \oplus_r w, \qquad w \sim \mathcal{N}(0, R).
-$$
-
+For a state on a `smooth::LieGroup`, the estimators use dynamics
+$\mathrm{d}^r \mathbf{x}_t = f(t, \mathbf{x})$ and measurements
+$\mathbf{y} = h(\mathbf{x}) \oplus_r w$ with $w \sim \mathcal{N}(0, R)$.
 
 To use in a feedback loop for a controlled system use partial application:
 ```cpp
