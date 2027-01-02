@@ -91,7 +91,9 @@ $(function() {
 
 <p>Formulate optimal control problem as a nonlinear program.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;Eigen/Core&gt;</code><br />
+<div class="textblock"><code>#include &lt;ranges&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;Eigen/Core&gt;</code><br />
 <code>#include &lt;smooth/concepts/lie_group.hpp&gt;</code><br />
 <code>#include &quot;<a class="el" href="mesh_8hpp_source.html">collocation/mesh.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="mesh__function_8hpp_source.html">collocation/mesh_function.hpp</a>&quot;</code><br />
@@ -102,64 +104,67 @@ Include dependency graph for ocp_to_nlp.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="ocp__to__nlp_8hpp__incl.png" border="0" usemap="#ainclude_2smooth_2feedback_2ocp__to__nlp_8hpp" loading="lazy" alt=""/></div>
 <map name="ainclude_2smooth_2feedback_2ocp__to__nlp_8hpp" id="ainclude_2smooth_2feedback_2ocp__to__nlp_8hpp">
-<area shape="rect" title="Formulate optimal control problem as a nonlinear program." alt="" coords="371,5,556,50"/>
-<area shape="rect" title=" " alt="" coords="159,275,251,302"/>
-<area shape="poly" title=" " alt="" coords="420,52,348,100,305,134,270,175,241,220,219,262,215,259,236,217,265,172,302,130,345,96,424,49"/>
-<area shape="rect" title=" " alt="" coords="442,174,594,218"/>
-<area shape="poly" title=" " alt="" coords="472,48,509,159,504,158,469,53"/>
-<area shape="rect" href="mesh_8hpp.html" title="Refinable Legendre&#45;Gauss&#45;Radau mesh of time interval [0, 1]." alt="" coords="765,182,925,210"/>
-<area shape="poly" title=" " alt="" coords="514,48,804,175,799,177,513,53"/>
-<area shape="rect" href="mesh__function_8hpp.html" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="793,98,1014,126"/>
-<area shape="poly" title=" " alt="" coords="557,44,820,94,815,96,557,49"/>
-<area shape="rect" href="nlp_8hpp.html" title="Nonlinear program definition." alt="" coords="88,182,157,210"/>
-<area shape="poly" title=" " alt="" coords="368,35,324,44,275,56,227,74,183,100,167,115,153,132,134,169,130,166,149,130,163,111,179,96,224,70,273,51,323,38,373,32"/>
-<area shape="rect" href="ocp_8hpp.html" title="Optimal control problem definition." alt="" coords="358,98,430,126"/>
-<area shape="poly" title=" " alt="" coords="447,49,417,88,414,84,443,52"/>
-<area shape="poly" title=" " alt="" coords="790,211,753,221,679,231,615,236,507,240,399,246,336,254,263,269,251,272,249,267,262,264,335,249,398,241,506,235,615,231,678,226,752,216,795,210"/>
-<area shape="rect" title=" " alt="" coords="499,275,564,302"/>
-<area shape="poly" title=" " alt="" coords="791,210,672,242,576,269,572,271,570,266,575,264,671,236,786,211"/>
-<area shape="rect" title=" " alt="" coords="588,275,640,302"/>
-<area shape="poly" title=" " alt="" coords="805,210,733,237,654,269,651,270,650,265,652,264,731,232,800,211"/>
-<area shape="rect" title=" " alt="" coords="664,275,727,302"/>
-<area shape="poly" title=" " alt="" coords="826,209,732,269,730,264,821,211"/>
-<area shape="rect" title=" " alt="" coords="751,275,829,302"/>
-<area shape="poly" title=" " alt="" coords="839,209,807,264,804,260,835,212"/>
-<area shape="rect" title=" " alt="" coords="854,275,1031,302"/>
-<area shape="poly" title=" " alt="" coords="860,208,920,265,915,264,858,213"/>
-<area shape="rect" title=" " alt="" coords="1055,275,1227,302"/>
-<area shape="poly" title=" " alt="" coords="888,208,1086,270,1081,270,888,213"/>
-<area shape="rect" title=" " alt="" coords="1250,275,1501,302"/>
-<area shape="poly" title=" " alt="" coords="904,208,944,216,1278,272,1273,272,943,221,904,213"/>
-<area shape="rect" href="traits_8hpp_source.html" title=" " alt="" coords="274,275,474,302"/>
-<area shape="poly" title=" " alt="" coords="787,211,753,221,621,246,488,269,461,274,459,269,487,264,620,241,752,216,792,210"/>
-<area shape="rect" href="sparse_8hpp.html" title="Sparse matrix utilities." alt="" coords="1524,266,1691,311"/>
-<area shape="poly" title=" " alt="" coords="901,208,944,216,1101,233,1225,239,1350,245,1512,266,1506,266,1350,251,1225,245,1101,239,943,221,901,213"/>
-<area shape="rect" title=" " alt="" coords="329,359,420,387"/>
-<area shape="poly" title=" " alt="" coords="376,301,376,345,372,342,372,305"/>
-<area shape="rect" title=" " alt="" coords="1513,359,1587,387"/>
-<area shape="poly" title=" " alt="" coords="1595,310,1570,348,1567,344,1590,313"/>
-<area shape="rect" title=" " alt="" coords="957,359,1031,387"/>
-<area shape="poly" title=" " alt="" coords="1527,309,1513,314,1382,333,1252,349,1047,370,1047,365,1251,344,1381,328,1512,308,1521,309"/>
-<area shape="rect" title=" " alt="" coords="1611,359,1716,387"/>
-<area shape="poly" title=" " alt="" coords="1624,309,1648,347,1644,345,1621,314"/>
-<area shape="poly" title=" " alt="" coords="896,125,864,172,861,168,892,128"/>
-<area shape="poly" title=" " alt="" coords="911,124,940,171,962,196,989,216,1034,233,1092,243,1161,250,1235,254,1385,257,1512,266,1507,266,1385,262,1235,259,1161,255,1092,249,1032,238,986,221,959,200,936,174,908,128"/>
-<area shape="poly" title=" " alt="" coords="1014,115,1193,128,1297,139,1401,154,1500,174,1587,198,1657,228,1684,246,1704,265,1713,285,1710,308,1700,329,1687,349,1684,345,1696,327,1705,306,1708,286,1700,268,1681,250,1655,233,1585,203,1498,179,1400,160,1296,144,1193,133,1014,120"/>
-<area shape="rect" title=" " alt="" coords="999,182,1101,210"/>
-<area shape="poly" title=" " alt="" coords="928,124,1016,174,1011,174,927,129"/>
-<area shape="rect" title=" " alt="" coords="618,182,741,210"/>
-<area shape="poly" title=" " alt="" coords="870,125,730,179,729,174,865,127"/>
-<area shape="poly" title=" " alt="" coords="135,208,185,263,180,264,133,213"/>
-<area shape="poly" title=" " alt="" coords="86,212,49,233,31,249,17,268,8,290,10,299,16,309,29,315,56,320,145,331,415,349,717,361,944,370,939,370,717,366,415,354,144,337,55,326,27,320,13,313,5,301,3,289,12,265,27,245,45,229,89,207"/>
-<area shape="poly" title=" " alt="" coords="122,208,122,233,125,260,133,287,149,309,172,317,220,324,375,336,587,343,830,348,1305,352,1598,359,1593,359,1305,358,830,353,587,348,375,341,220,330,171,322,146,313,128,289,119,261,117,233,120,213"/>
-<area shape="rect" title=" " alt="" coords="26,275,85,302"/>
-<area shape="poly" title=" " alt="" coords="111,213,76,264,72,261,114,208"/>
-<area shape="poly" title=" " alt="" coords="379,124,319,176,229,265,225,261,315,172,374,128"/>
-<area shape="poly" title=" " alt="" coords="415,124,475,164,470,165,414,129"/>
-<area shape="poly" title=" " alt="" coords="373,125,348,148,329,175,325,197,330,220,340,242,354,263,349,262,336,245,324,222,319,197,324,173,344,144,369,128"/>
-<area shape="poly" title=" " alt="" coords="431,121,607,171,622,177,616,177,606,176,431,126"/>
-<area shape="rect" title=" " alt="" coords="339,182,418,210"/>
-<area shape="poly" title=" " alt="" coords="393,124,386,169,381,166,390,128"/>
+<area shape="rect" title="Formulate optimal control problem as a nonlinear program." alt="" coords="1068,5,1253,50"/>
+<area shape="rect" title=" " alt="" coords="5,275,71,302"/>
+<area shape="poly" title=" " alt="" coords="1065,47,807,101,601,141,441,170,283,207,84,269,80,270,76,266,82,264,282,202,440,165,600,136,805,95,1070,45"/>
+<area shape="rect" title=" " alt="" coords="818,98,877,126"/>
+<area shape="poly" title=" " alt="" coords="1075,51,896,101,893,101,891,96,895,95,1080,50"/>
+<area shape="rect" title=" " alt="" coords="1498,275,1589,302"/>
+<area shape="poly" title=" " alt="" coords="1254,43,1356,64,1464,93,1515,111,1559,129,1594,150,1617,172,1624,185,1625,198,1616,223,1598,247,1575,267,1573,263,1594,243,1611,221,1620,197,1618,186,1613,175,1591,154,1557,134,1513,116,1463,98,1354,69,1254,48"/>
+<area shape="rect" title=" " alt="" coords="1451,174,1604,218"/>
+<area shape="poly" title=" " alt="" coords="1225,48,1347,96,1480,166,1475,166,1345,100,1225,53"/>
+<area shape="rect" href="mesh_8hpp.html" title="Refinable Legendre&#45;Gauss&#45;Radau mesh of time interval [0, 1]." alt="" coords="687,182,848,210"/>
+<area shape="poly" title=" " alt="" coords="1075,51,1010,74,940,100,805,176,803,172,938,96,1008,69,1080,50"/>
+<area shape="rect" href="mesh__function_8hpp.html" title="Evaluate transform&#45;like functions and derivatives on collocation points." alt="" coords="952,98,1172,126"/>
+<area shape="poly" title=" " alt="" coords="1137,49,1091,90,1088,86,1132,52"/>
+<area shape="rect" href="nlp_8hpp.html" title="Nonlinear program definition." alt="" coords="1678,182,1747,210"/>
+<area shape="poly" title=" " alt="" coords="1253,29,1361,36,1480,48,1587,67,1630,80,1661,96,1677,111,1691,129,1707,169,1703,166,1686,132,1673,114,1658,100,1628,85,1586,73,1479,53,1361,41,1254,35"/>
+<area shape="rect" href="ocp_8hpp.html" title="Optimal control problem definition." alt="" coords="1262,98,1334,126"/>
+<area shape="poly" title=" " alt="" coords="1198,48,1266,90,1260,89,1197,53"/>
+<area shape="poly" title=" " alt="" coords="685,204,369,229,203,247,84,269,78,271,74,266,83,264,203,242,368,224,689,200"/>
+<area shape="poly" title=" " alt="" coords="820,208,861,216,1022,235,1148,241,1274,247,1436,264,1485,274,1480,274,1435,269,1274,252,1148,246,1021,240,860,221,820,213"/>
+<area shape="rect" title=" " alt="" coords="565,275,618,302"/>
+<area shape="poly" title=" " alt="" coords="743,210,631,269,629,270,627,265,629,264,738,211"/>
+<area shape="rect" title=" " alt="" coords="642,275,704,302"/>
+<area shape="poly" title=" " alt="" coords="756,209,698,266,696,262,751,211"/>
+<area shape="rect" title=" " alt="" coords="728,275,806,302"/>
+<area shape="poly" title=" " alt="" coords="769,208,769,261,765,258,766,212"/>
+<area shape="rect" title=" " alt="" coords="831,275,1008,302"/>
+<area shape="poly" title=" " alt="" coords="790,208,887,267,881,266,788,213"/>
+<area shape="rect" title=" " alt="" coords="95,275,266,302"/>
+<area shape="poly" title=" " alt="" coords="684,208,500,234,278,269,254,274,252,269,278,264,499,229,689,206"/>
+<area shape="rect" title=" " alt="" coords="290,275,540,302"/>
+<area shape="poly" title=" " alt="" coords="719,210,482,273,481,268,714,211"/>
+<area shape="rect" href="traits_8hpp_source.html" title=" " alt="" coords="1032,275,1233,302"/>
+<area shape="poly" title=" " alt="" coords="821,208,1067,270,1062,271,820,213"/>
+<area shape="rect" href="sparse_8hpp.html" title="Sparse matrix utilities." alt="" coords="1258,266,1424,311"/>
+<area shape="poly" title=" " alt="" coords="821,208,861,216,966,231,1050,240,1134,248,1245,266,1239,266,1134,253,1049,245,966,237,860,221,821,213"/>
+<area shape="rect" title=" " alt="" coords="1087,359,1178,387"/>
+<area shape="poly" title=" " alt="" coords="1135,301,1135,345,1131,342,1131,305"/>
+<area shape="rect" title=" " alt="" coords="1304,359,1378,387"/>
+<area shape="poly" title=" " alt="" coords="1343,310,1343,345,1339,342,1339,313"/>
+<area shape="rect" title=" " alt="" coords="1588,359,1662,387"/>
+<area shape="poly" title=" " alt="" coords="1416,309,1575,357,1570,356,1416,314"/>
+<area shape="rect" title=" " alt="" coords="1408,359,1513,387"/>
+<area shape="poly" title=" " alt="" coords="1373,309,1431,351,1426,349,1371,314"/>
+<area shape="poly" title=" " alt="" coords="1017,126,830,180,828,175,1012,127"/>
+<area shape="poly" title=" " alt="" coords="1056,124,1047,147,1039,171,1037,195,1045,216,1245,265,1240,265,1042,220,1032,196,1033,170,1042,145,1052,128"/>
+<area shape="poly" title=" " alt="" coords="1063,124,1066,171,1074,196,1089,216,1110,233,1132,244,1153,250,1174,253,1217,249,1261,240,1304,230,1348,227,1371,229,1393,236,1415,247,1437,264,1451,282,1459,302,1464,345,1460,342,1454,304,1446,284,1433,268,1412,252,1391,241,1370,235,1348,232,1305,235,1262,245,1218,255,1174,258,1152,255,1130,249,1108,237,1085,220,1070,198,1061,172,1059,128"/>
+<area shape="rect" title=" " alt="" coords="872,182,974,210"/>
+<area shape="poly" title=" " alt="" coords="1042,125,960,176,958,171,1037,127"/>
+<area shape="rect" title=" " alt="" coords="1099,182,1222,210"/>
+<area shape="poly" title=" " alt="" coords="1079,124,1136,173,1131,172,1077,129"/>
+<area shape="poly" title=" " alt="" coords="1691,210,1582,270,1581,265,1685,211"/>
+<area shape="poly" title=" " alt="" coords="1708,209,1639,348,1636,343,1704,212"/>
+<area shape="poly" title=" " alt="" coords="1704,209,1652,267,1602,313,1560,337,1517,356,1516,351,1558,332,1599,309,1649,263,1699,211"/>
+<area shape="rect" title=" " alt="" coords="1714,275,1772,302"/>
+<area shape="poly" title=" " alt="" coords="1719,208,1736,262,1732,259,1716,212"/>
+<area shape="poly" title=" " alt="" coords="1320,124,1390,172,1441,216,1512,267,1507,266,1438,220,1387,176,1319,129"/>
+<area shape="poly" title=" " alt="" coords="1335,123,1455,168,1450,168,1334,129"/>
+<area shape="poly" title=" " alt="" coords="1294,125,1272,171,1236,220,1205,247,1172,269,1170,264,1202,243,1232,217,1267,168,1290,128"/>
+<area shape="poly" title=" " alt="" coords="1278,125,1197,176,1195,171,1273,127"/>
+<area shape="rect" title=" " alt="" coords="1297,182,1376,210"/>
+<area shape="poly" title=" " alt="" coords="1305,124,1326,169,1322,167,1303,129"/>
 </map>
 </div>
 </div>
@@ -206,7 +211,7 @@ Functions</h2></td></tr>
 
 <p>Convert nonlinear program solution to ocp solution. </p>
 
-<p class="definition">Definition at line <a class="el" href="ocp__to__nlp_8hpp_source.html#l00442">442</a> of file <a class="el" href="ocp__to__nlp_8hpp_source.html">ocp_to_nlp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ocp__to__nlp_8hpp_source.html#l00445">445</a> of file <a class="el" href="ocp__to__nlp_8hpp_source.html">ocp_to_nlp.hpp</a>.</p>
 
 </div>
 </div>
@@ -242,7 +247,7 @@ template&lt;diff::Type DT = diff::Type::Default&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>encoding of ocp as a nonlinear program</dd></dl>
 <dl class="section see"><dt>See also</dt><dd>ocpsol_to_nlpsol(), nlpsol_to_ocpsol() </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ocp__to__nlp_8hpp_source.html#l00432">432</a> of file <a class="el" href="ocp__to__nlp_8hpp_source.html">ocp_to_nlp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ocp__to__nlp_8hpp_source.html#l00435">435</a> of file <a class="el" href="ocp__to__nlp_8hpp_source.html">ocp_to_nlp.hpp</a>.</p>
 
 </div>
 </div>
@@ -273,7 +278,7 @@ template&lt;diff::Type DT = diff::Type::Default&gt; </div>
 <p>Convert ocp solution to nonlinear program solution. </p>
 <dl class="section note"><dt>Note</dt><dd>Allocates memory for return type. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ocp__to__nlp_8hpp_source.html#l00515">515</a> of file <a class="el" href="ocp__to__nlp_8hpp_source.html">ocp_to_nlp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ocp__to__nlp_8hpp_source.html#l00518">518</a> of file <a class="el" href="ocp__to__nlp_8hpp_source.html">ocp_to_nlp.hpp</a>.</p>
 
 </div>
 </div>
