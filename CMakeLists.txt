@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(smooth_feedback VERSION 0.0.1)
+project(smooth_feedback VERSION 1.0.0)
 
 include(GNUInstallDirs)
 
